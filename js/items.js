@@ -17,7 +17,7 @@
     title: "Team meeting: decisions before the expert round and the survey",
     study: "ECHO or In-Person? Health Professionals\u2019 Preferences for Scalable Training in Ethiopia and Somaliland",
     date: "2026-12-18",
-    purpose: "LSE ethics approval is in place. This meeting settles what has to be decided before the expert scorecard goes out, the survey is translated and the think-aloud interviews start. Each item gives the question to raise, the background, and the answer we recommend from the literature and the study documents. Record what the team decides underneath."
+    purpose: "One hour on Zoom with Rocco, Mesfin and Meskerem. LSE ethics approval is in place; these are the decisions we need before the expert scorecard goes out, the survey is translated and the think-aloud interviews start. Each point has the question, a suggested answer with its evidence, and space for what we agree."
   };
 
   window.SECTIONS = [
@@ -582,10 +582,21 @@
   /* ------------------------------------------------------------------ */
   { id: "aob", title: "Any other business",
     items: [
-    { id: "X1", title: "Other points raised", ask: "Anything else the team raised.", why: "", rec: "",
+    { id: "X1", title: "Other points raised", ask: "Anything else raised.", why: "", rec: "",
       fields: [{ id: "points", type: "textarea", label: "Points raised", rows: 6 }] }
   ]}
   ];
+
+  /* The meeting itself: timed blocks and the items raised in each.
+     Items not listed here appear at the end under "For later, by email". */
+  window.AGENDA = [
+    { id: "b1", title: "Approvals", mins: 10, items: ["G1", "G2"] },
+    { id: "b2", title: "Money, language and recognition", mins: 15, items: ["A2", "A3", "A4", "A5", "A7", "A8"] },
+    { id: "b3", title: "Expert panel", mins: 10, items: ["E1", "E2", "E3"] },
+    { id: "b4", title: "Survey and think-aloud", mins: 15, items: ["S1", "S2", "D2", "T1", "T2"] },
+    { id: "b5", title: "Invitations, dates and anything else", mins: 10, items: ["R1", "R3", "X1"] }
+  ];
+  window.PEOPLE = ["Rocco", "Mesfin", "Meskerem", "Country partner"];
 
   window.REFERENCES = [
     "Bliemer MCJ, Collins AT (2016). On determining priors for the generation of efficient stated choice experimental designs. Journal of Choice Modelling, 21:10-14.",

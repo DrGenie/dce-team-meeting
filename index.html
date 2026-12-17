@@ -34,15 +34,10 @@
   <h1>Decisions before the expert round and the survey</h1>
   <p class="lead" id="purpose"></p>
 
-  <section class="card howto">
-    <h2>How to use this page</h2>
-    <ol>
-      <li>Fill in the meeting details below. One person takes notes; others can follow along on their own device.</li>
-      <li>For each item, raise the question, look at the recommended answer, and record what the team decides. Follow-up boxes appear only when an answer needs them.</li>
-      <li>Everything saves on this device as you type. At the end, download the minutes and the notes file from the summary.</li>
-      <li>If more than one person took notes, use <em>Merge a notes file</em> to combine them.</li>
-    </ol>
-    <p class="muted small">Items marked <span class="tag urgent">Decide at this meeting</span> hold up the scorecard, translation or think-aloud if they stay open.</p>
+  <section class="card plan" aria-labelledby="phead">
+    <h2 id="phead">Running order</h2>
+    <ol class="runorder" id="runorder"></ol>
+    <p class="muted small">One person takes notes here; it saves as you type. Points marked <span class="tag urgent">Priority</span> hold up the scorecard, translation or interviews if left open. Anything not reached goes to the follow-up list at the end.</p>
   </section>
 
   <section class="card" aria-labelledby="mhead">
@@ -50,11 +45,7 @@
     <div id="meta"></div>
   </section>
 
-  <div class="toolbar" role="toolbar" aria-label="Show items">
-    <span class="muted small">Show</span>
-    <button type="button" class="chip" data-filter="all" aria-pressed="true">All items</button>
-    <button type="button" class="chip" data-filter="urgent" aria-pressed="false">Decide at this meeting</button>
-    <button type="button" class="chip" data-filter="open" aria-pressed="false">Still open</button>
+  <div class="toolbar">
     <span class="grow"></span>
     <button type="button" class="linkbtn" id="expand">Open all background</button>
     <button type="button" class="linkbtn" id="collapse">Close all</button>
@@ -63,50 +54,60 @@
   <div id="agenda"></div>
 
   <section id="summary" class="sec summary">
-    <h2>Summary and export</h2>
+    <h2>Wrap-up</h2>
     <div class="tally" id="tally"></div>
     <p id="urgentleft"></p>
 
-    <h3>Action list</h3>
+    <h3>Actions</h3>
     <div class="scroll">
       <table id="actions">
-        <thead><tr><th>Item</th><th>Action</th><th>Owner</th><th>Due</th></tr></thead>
+        <thead><tr><th>No.</th><th>Action</th><th>Who</th><th>By when</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
 
-    <h3>Save and share</h3>
+    <h3>Save the notes</h3>
     <p class="muted small" id="saved">Nothing saved yet.</p>
     <div class="row">
-      <button type="button" class="btn primary" id="x-md">Download minutes (Markdown)</button>
-      <button type="button" class="btn" id="x-csv">Download decisions (CSV for Excel)</button>
-      <button type="button" class="btn" id="x-json">Download notes file</button>
-      <button type="button" class="btn" id="x-copy">Copy minutes as text</button>
-      <button type="button" class="btn" id="x-print">Print or save as PDF</button>
+      <button type="button" class="btn primary" id="x-copy">Copy minutes</button>
+      <button type="button" class="btn" id="x-md">Download minutes</button>
+      <button type="button" class="btn" id="x-csv">Download as spreadsheet</button>
+      <button type="button" class="btn" id="x-print">Print or PDF</button>
     </div>
 
-    <h3>Combine notes</h3>
-    <p class="muted small">A notes file is the JSON file saved above. Merging keeps everything on this device and adds what is in the file; text that differs is kept from both.</p>
-    <div class="row">
-      <button type="button" class="btn" id="i-merge">Merge a notes file</button>
-      <button type="button" class="btn" id="i-replace">Replace with a notes file</button>
-    </div>
-    <p class="status" id="imsg" role="status"></p>
-
-    <div id="sharebox" hidden>
-      <h3>Team sheet</h3>
-      <p class="muted small">Sends a copy of these notes to the study’s Google Sheet, or merges the latest copy someone else sent.</p>
-      <div class="row">
-        <button type="button" class="btn primary" id="s-send">Send to team sheet</button>
-        <button type="button" class="btn" id="s-load">Load latest from team sheet</button>
+    <details class="more">
+      <summary>More options</summary>
+      <div class="body">
+        <p class="muted small">The notes file keeps everything typed here. Load it on another device, or merge in someone else's notes; text that differs is kept from both.</p>
+        <div class="row">
+          <button type="button" class="btn" id="x-json">Download notes file</button>
+          <button type="button" class="btn" id="i-merge">Merge a notes file</button>
+          <button type="button" class="btn" id="i-replace">Replace with a notes file</button>
+        </div>
+        <p class="status" id="imsg" role="status"></p>
+        <div id="sharebox" hidden>
+          <div class="row">
+            <button type="button" class="btn" id="s-send">Send to team sheet</button>
+            <button type="button" class="btn" id="s-load">Load latest from team sheet</button>
+          </div>
+          <p class="status" id="smsg" role="status"></p>
+        </div>
+        <p class="row"><button type="button" class="btn danger" id="wipe">Clear all notes on this device</button></p>
       </div>
-      <p class="status" id="smsg" role="status"></p>
-    </div>
+    </details>
+  </section>
 
-    <h3>References</h3>
-    <ol class="refs" id="refs"></ol>
+  <section class="sec" id="sec-later">
+    <h2>For later, by email <span class="count" id="latercount"></span></h2>
+    <p class="muted">Points that need an answer before launch but not on this call. Each has a suggested answer to agree by email.</p>
+    <div id="later"></div>
+  </section>
 
-    <p class="row"><button type="button" class="btn danger" id="wipe">Clear all notes on this device</button></p>
+  <section class="sec">
+    <details class="more">
+      <summary>References</summary>
+      <ol class="refs" id="refs"></ol>
+    </details>
   </section>
 </main>
 

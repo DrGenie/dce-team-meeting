@@ -158,7 +158,7 @@ th { font-weight: 600; background: var(--soft); }
 @media (prefers-reduced-motion: reduce) { #bar { transition: none; } }
 
 @media print {
-  .navbar, .toolbar, .howto, #theme, .row, #sharebox, .clear, .linkbtn, #imsg, #saved { display: none !important; }
+  .navbar, .toolbar, .plan, #theme, #sec-later, details.more, .row, #sharebox, .clear, .linkbtn, #imsg, #saved { display: none !important; }
   body { font-size: 12pt; background: #fff; color: #000; }
   .item { break-inside: auto; border-color: #bbb; }
   .ihead, .ask { break-after: avoid; }
@@ -168,3 +168,19 @@ th { font-weight: 600; background: var(--soft); }
   .opt:not(:has(input:checked)) { display: none; }
   .field:has(input[type=text]:placeholder-shown):not(:has(fieldset)), .field:has(textarea:placeholder-shown) { display: none; }
 }
+
+/* meeting run order */
+.runorder { list-style: none; padding: 0; margin: 4px 0 12px; display: grid; gap: 6px; }
+.runorder li { display: grid; grid-template-columns: 6.5em 1fr; gap: 12px; align-items: baseline; }
+.runorder .t { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 15px; }
+.runorder a { color: var(--ink); text-decoration: none; font-weight: 600; }
+.runorder a:hover { color: var(--acc); }
+.runorder .n { color: var(--muted); font-weight: 400; font-size: 15px; }
+.sec > h2 .mins { font: 400 15px "Source Sans 3", system-ui, sans-serif; color: var(--muted); margin-left: 6px; }
+.lateritem { border-top: 1px solid var(--line); }
+.lateritem:last-child { border-bottom: 1px solid var(--line); }
+.lateritem summary { color: var(--ink); font-weight: 600; }
+.lateritem .body { padding-left: 1.1em; }
+details.more { border: 0; margin-top: 18px; }
+details.more > summary { color: var(--acc); }
+.stdbox .field[data-f=_due] input { max-width: 200px; }

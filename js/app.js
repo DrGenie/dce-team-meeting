@@ -6,18 +6,26 @@
 
   var CFG = window.MEETING_CONFIG || {};
   var KEY = CFG.storageKey || "dce-team-meeting-2026-12-18";
-  var DECISIONS = ["Agreed as recommended", "Agreed with changes", "Different answer agreed", "Needs more information", "Not discussed"];
+  var DECISIONS = ["Agreed as suggested", "Agreed with changes", "Not decided yet"];
   var NEEDS_TEXT = ["Agreed with changes", "Different answer agreed"];
+  var PEOPLE = window.PEOPLE || [];
   var OTHER = "Other";
 
   var state = load();
   var all = [];               // flat list of items
   var bySection = {};
-  window.SECTIONS.forEach(function (s) { s.items.forEach(function (it) { it.section = s; all.push(it); }); bySection[s.id] = s; });
-  var itemById = {}; all.forEach(function (it) { itemById[it.id] = it; });
+  var itemById = {};
+  window.SECTIONS.forEach(function (s) { s.items.forEach(function (it) { itemById[it.id] = it; }); });
+  var SECTIONS = window.AGENDA ? window.AGENDA.map(function (b) {
+    return { id: b.id, title: b.title, mins: b.mins, items: b.items.map(function (id) { return itemById[id]; }).filter(Boolean) };
+  }) : window.SECTIONS;
+  var used = {};
+  SECTIONS.forEach(function (s) { s.items.forEach(function (it) { it.section = s; it.num = all.length + 1; all.push(it); used[it.id] = 1; }); bySection[s.id] = s; });
+  var LATER = [];
+  window.SECTIONS.forEach(function (s) { s.items.forEach(function (it) { if (!used[it.id] && it.rec) LATER.push(it); }); });
 
   /* ---------- storage ---------- */
-  function blank() { return { meta: { date: window.MEETING.date }, items: {}, updated: null }; }
+  function blank() { return { meta: { date: window.MEETING.date, attendees: "Rocco Friebel, Mesfin Genie, Meskerem Kebede" }, items: {}, updated: null }; }
   function load() {
     try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.items) return s; } catch (e) {}
     return blank();
@@ -50,15 +58,13 @@
   function standardFields(it) {
     var f = [];
     if (it.rec) {
-      f.push({ id: "_decision", type: "single", label: "What did the team decide?", options: DECISIONS, std: true });
-      f.push({ id: "_changes", type: "textarea", label: "What was agreed instead, or what changed", std: true, showIf: { f: "_decision", in: NEEDS_TEXT } });
-      f.push({ id: "_missing", type: "textarea", label: "What is missing, and who will find it", std: true, showIf: { f: "_decision", in: ["Needs more information"] } });
+      f.push({ id: "_decision", type: "single", label: "Decision", inline: true, options: DECISIONS, std: true });
+      f.push({ id: "_changes", type: "textarea", label: "What we agreed", std: true, showIf: { f: "_decision", in: NEEDS_TEXT } });
     }
-    f.push({ id: "_notes", type: "textarea", label: "Discussion notes", std: true, rows: 3 });
-    f.push({ id: "_action", type: "single", label: "Is there a follow-up action?", inline: true, options: ["Yes", "No"], std: true });
-    f.push({ id: "_act", type: "text", label: "Action", std: true, showIf: { f: "_action", in: ["Yes"] } });
-    f.push({ id: "_owner", type: "text", label: "Owner", std: true, half: true, showIf: { f: "_action", in: ["Yes"] } });
-    f.push({ id: "_due", type: "date", label: "Due", std: true, half: true, showIf: { f: "_action", in: ["Yes"] } });
+    f.push({ id: "_notes", type: "textarea", label: "Notes", std: true, rows: 2 });
+    f.push({ id: "_act", type: "text", label: "Action, if any", std: true, placeholder: "For example: ask the partner for the per diem rate" });
+    f.push({ id: "_owner", type: "single", label: "Who", inline: true, options: PEOPLE, std: true, showIf: { f: "_act", filled: true } });
+    f.push({ id: "_due", type: "date", label: "By when", std: true, showIf: { f: "_act", filled: true } });
     return f;
   }
   function fieldsOf(it) { return (it.fields || []).concat(standardFields(it)); }
@@ -66,6 +72,7 @@
   function visible(field, v) {
     if (!field.showIf) return true;
     var cur = v[field.showIf.f], want = field.showIf.in;
+    if (field.showIf.filled) return filled(cur);
     var isOther = function (x) { return x === OTHER; };
     var match = function (x) { return want.indexOf(x) >= 0 || (want.indexOf("__other") >= 0 && isOther(x)); };
     if (Array.isArray(cur)) return cur.some(match);
@@ -149,9 +156,9 @@
   function renderItem(it, num) {
     var card = el("article", { "class": "item", id: "item-" + it.id, "data-id": it.id });
     var head = el("div", { "class": "ihead" });
-    head.innerHTML = "<span class=\"inum\">" + esc(it.id) + "</span>" +
+    head.innerHTML = "<span class=\"inum\">" + it.num + "</span>" +
       "<div class=\"ititle\"><h3>" + esc(it.title) + "</h3>" +
-      (it.urgent ? "<span class=\"tag urgent\">Decide at this meeting</span>" : "") +
+      (it.urgent ? "<span class=\"tag urgent\">Priority</span>" : "") +
       "<span class=\"tag status\" data-status></span></div>";
     card.appendChild(head);
     card.appendChild(el("p", { "class": "ask" }, esc(it.ask)));
@@ -162,12 +169,12 @@
     }
     if (it.rec) {
       var d2 = el("details", { "class": "rec", open: "" });
-      d2.innerHTML = "<summary>Recommended answer</summary><div class=\"body\">" + it.rec + "</div>";
+      d2.innerHTML = "<summary>Suggested answer</summary><div class=\"body\">" + it.rec + "</div>";
       card.appendChild(d2);
     }
     var tool = renderTool(it); if (tool) card.appendChild(tool);
     var form = el("div", { "class": "record" });
-    form.appendChild(el("p", { "class": "rlabel" }, "Record"));
+    form.appendChild(el("p", { "class": "rlabel" }, "What we agree"));
     var own = el("div", { "class": "own" }), std = el("div", { "class": "stdbox" });
     (it.fields || []).forEach(function (f) { own.appendChild(renderField(it, f)); });
     standardFields(it).forEach(function (f) { std.appendChild(renderField(it, f)); });
@@ -184,12 +191,10 @@
     box.innerHTML =
       "<div class=\"grid2\">" +
       fieldHTML("date", "Date", "date", m.date) +
-      fieldHTML("time", "Time", "text", m.time, "For example 10:00 London, 13:00 Addis Ababa and Hargeisa") +
-      fieldHTML("chair", "Chair", "text", m.chair) +
-      fieldHTML("notes_by", "Notes taken by", "text", m.notes_by) +
+      fieldHTML("time", "Time", "text", m.time, "For example 10:00 London, 13:00 Addis Ababa") +
       "</div>" +
-      fieldHTML("attendees", "Present", "textarea", m.attendees, "One name per line, with role") +
-      fieldHTML("apologies", "Apologies", "text", m.apologies);
+      fieldHTML("attendees", "Present", "text", m.attendees) +
+      fieldHTML("notes_by", "Notes taken by", "text", m.notes_by);
     function fieldHTML(id, label, type, val, ph) {
       var inp = type === "textarea"
         ? "<textarea id=\"m_" + id + "\" data-meta=\"" + id + "\" rows=\"3\"" + (ph ? " placeholder=\"" + esc(ph) + "\"" : "") + ">" + esc(val || "") + "</textarea>"
@@ -204,18 +209,40 @@
     $("#sitetitle").textContent = "Team meeting" + (md ? ", " + new Date(md + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "");
     $("#purpose").textContent = window.MEETING.purpose;
     renderMeta();
+    var ro = $("#runorder");
+    if (ro) {
+      ro.innerHTML = ""; var c = 0;
+      SECTIONS.forEach(function (b, i) {
+        ro.appendChild(el("li", {}, "<span class=\"t\">" + c + " to " + (c + (b.mins || 0)) + " min</span><span><a href=\"#sec-" + b.id + "\">" + (i + 1) + ". " + esc(b.title) + "</a> <span class=\"n\">" + b.items.length + " point" + (b.items.length > 1 ? "s" : "") + "</span></span>"));
+        c += b.mins || 0;
+      });
+    }
 
     var nav = $("#secnav"), main = $("#agenda");
-    window.SECTIONS.forEach(function (s, si) {
+    var clock = 0;
+    SECTIONS.forEach(function (s, si) {
       nav.appendChild(el("a", { href: "#sec-" + s.id }, esc(s.title)));
       var sec = el("section", { "class": "sec", id: "sec-" + s.id });
-      sec.appendChild(el("h2", {}, esc(s.title) + " <span class=\"count\" data-seccount=\"" + s.id + "\"></span>"));
+      var when = s.mins ? "<span class=\"mins\">" + clock + " to " + (clock + s.mins) + " min</span>" : "";
+      clock += s.mins || 0;
+      sec.appendChild(el("h2", {}, (si + 1) + ". " + esc(s.title) + " " + when + " <span class=\"count\" data-seccount=\"" + s.id + "\"></span>"));
       if (s.intro) sec.appendChild(el("p", { "class": "muted" }, esc(s.intro)));
       s.items.forEach(function (it) { sec.appendChild(renderItem(it)); });
       main.appendChild(sec);
     });
-    nav.appendChild(el("a", { href: "#summary" }, "Summary and export"));
+    nav.appendChild(el("a", { href: "#summary" }, "Wrap-up"));
     spy();
+
+    var later = $("#later");
+    if (later) {
+      later.innerHTML = "";
+      LATER.forEach(function (it) {
+        var d = el("details", { "class": "lateritem" });
+        d.innerHTML = "<summary>" + esc(it.title) + "</summary><div class=\"body\"><p><strong>" + esc(it.ask) + "</strong></p>" + it.rec + (it.why ? "<p class=\"muted small\">Background</p>" + it.why : "") + "</div>";
+        later.appendChild(d);
+      });
+      $("#latercount").textContent = LATER.length;
+    }
 
     var refs = $("#refs");
     window.REFERENCES.forEach(function (r) { refs.appendChild(el("li", {}, r)); });
@@ -245,10 +272,10 @@
 
     var warns = [];
     if (it.check) { var m = it.check(v, state); if (m) warns.push(m); }
-    if (v._decision === "Needs more information" && v._action !== "Yes") warns.push("Add a follow-up action with an owner and a due date.");
-    if (NEEDS_TEXT.indexOf(v._decision) >= 0 && !filled(v._changes)) warns.push("Write down what was agreed.");
-    if (v._action === "Yes" && filled(v._act) && !filled(v._owner)) warns.push("The action has no owner.");
-    if (v._action === "Yes" && v._due && state.meta.date && v._due < state.meta.date) warns.push("The due date is before the meeting.");
+    if (v._decision === "Not decided yet" && !filled(v._act)) warns.push("Add an action so this does not get lost.");
+    if (NEEDS_TEXT.indexOf(v._decision) >= 0 && !filled(v._changes)) warns.push("Write down what we agreed.");
+    if (filled(v._act) && !filled(v._owner)) warns.push("Pick who does the action.");
+    if (filled(v._act) && v._due && state.meta.date && v._due < state.meta.date) warns.push("The date is before the meeting.");
     $("[data-itemwarn]", card).textContent = warns.join(" ");
 
     var st = status(it);
@@ -267,10 +294,9 @@
       return any ? { label: "Noted", cls: "s-done" } : { label: "Open", cls: "s-open" };
     }
     switch (v._decision) {
-      case "Agreed as recommended": case "Agreed with changes": case "Different answer agreed": return { label: "Decided", cls: "s-done" };
-      case "Needs more information": return { label: "Needs more information", cls: "s-wait" };
-      case "Not discussed": return { label: "Not discussed", cls: "s-skip" };
-      default: return { label: "Not yet recorded", cls: "s-open" };
+      case "Agreed as suggested": case "Agreed as recommended": case "Agreed with changes": case "Different answer agreed": return { label: "Decided", cls: "s-done" };
+      case "Not decided yet": case "Needs more information": case "Not discussed": return { label: "Follow up", cls: "s-wait" };
+      default: return { label: "Open", cls: "s-open" };
     }
   }
 
@@ -324,34 +350,33 @@
     var total = all.length;
     var recorded = total - counts["s-open"];
     $("#bar").style.width = Math.round(100 * recorded / total) + "%";
-    $("#steplabel").textContent = recorded + " of " + total + " recorded";
+    $("#steplabel").textContent = recorded + " of " + total + " done";
 
-    window.SECTIONS.forEach(function (s) {
+    SECTIONS.forEach(function (s) {
       var n = s.items.filter(function (it) { return status(it).cls !== "s-open"; }).length;
       var c = $("[data-seccount=\"" + s.id + "\"]"); if (c) c.textContent = n + " of " + s.items.length;
     });
 
     $("#tally").innerHTML =
       "<div><strong>" + counts["s-done"] + "</strong><span>Decided</span></div>" +
-      "<div><strong>" + counts["s-wait"] + "</strong><span>Need more information</span></div>" +
-      "<div><strong>" + counts["s-skip"] + "</strong><span>Not discussed</span></div>" +
-      "<div><strong>" + counts["s-open"] + "</strong><span>Not yet recorded</span></div>";
+      "<div><strong>" + (counts["s-wait"] + counts["s-skip"]) + "</strong><span>Follow up</span></div>" +
+      "<div><strong>" + counts["s-open"] + "</strong><span>Not reached</span></div>";
 
     var urgentOpen = all.filter(function (it) { return it.urgent && status(it).cls !== "s-done"; });
     $("#urgentleft").innerHTML = urgentOpen.length
-      ? "Items to decide at this meeting that are still open: " + urgentOpen.map(function (it) { return "<a href=\"#item-" + it.id + "\">" + esc(it.id) + " " + esc(it.title) + "</a>"; }).join(", ") + "."
-      : "All items marked to decide at this meeting are decided.";
+      ? "Priority points still open: " + urgentOpen.map(function (it) { return "<a href=\"#item-" + it.id + "\">" + it.num + ". " + esc(it.title) + "</a>"; }).join(", ") + "."
+      : "All priority points are decided.";
 
     var acts = actions();
     var tb = $("#actions tbody");
     tb.innerHTML = acts.length ? acts.map(function (a) {
-      return "<tr><td><a href=\"#item-" + a.id + "\">" + esc(a.id) + "</a></td><td>" + esc(a.text) + "</td><td>" + esc(a.owner) + "</td><td>" + esc(a.due) + "</td></tr>";
+      return "<tr><td><a href=\"#item-" + a.id + "\">" + a.num + "</a></td><td>" + esc(a.text) + "</td><td>" + esc(a.owner) + "</td><td>" + esc(a.due) + "</td></tr>";
     }).join("") : "<tr><td colspan=\"4\" class=\"muted\">No actions recorded yet.</td></tr>";
   }
 
   function actions() {
-    return all.filter(function (it) { var v = rec(it.id); return v._action === "Yes" && (filled(v._act) || filled(v._owner)); })
-      .map(function (it) { var v = rec(it.id); return { id: it.id, title: it.title, text: v._act || "", owner: v._owner || "", due: v._due || "" }; })
+    return all.filter(function (it) { return filled(rec(it.id)._act); })
+      .map(function (it) { var v = rec(it.id); return { id: it.id, num: it.num, title: it.title, text: v._act || "", owner: v._owner || "", due: v._due || "" }; })
       .sort(function (a, b) { return (a.due || "9999").localeCompare(b.due || "9999"); });
   }
 
@@ -367,9 +392,6 @@
       var fid = t.name.split("__")[1];
       if (t.type === "radio") v[fid] = t.value;
       else v[fid] = $$("input[name=\"" + t.name + "\"]:checked", card).map(function (x) { return x.value; });
-      if (fid === "_decision" && (t.value === "Needs more information") && !v._action) {
-        v._action = "Yes"; var y = $("input[name=\"" + it.id + "___action\"][value=\"Yes\"]", card); if (y) y.checked = true;
-      }
     } else return;
     save(); refresh(it); refreshSummary();
   }
@@ -434,19 +456,16 @@
     out.push("# " + window.MEETING.title);
     out.push("", "_" + window.MEETING.study + "_", "");
     out.push("- Date: " + (m.date || "") + (m.time ? ", " + m.time : ""));
-    if (m.chair) out.push("- Chair: " + m.chair);
+    if (m.attendees) out.push("- Present: " + m.attendees);
     if (m.notes_by) out.push("- Notes: " + m.notes_by);
-    if (m.attendees) out.push("- Present: " + m.attendees.split(/\n+/).filter(Boolean).join("; "));
-    if (m.apologies) out.push("- Apologies: " + m.apologies);
-    window.SECTIONS.forEach(function (s) {
+    SECTIONS.forEach(function (s) {
       out.push("", "## " + s.title);
       s.items.forEach(function (it) {
         var v = rec(it.id);
-        out.push("", "### " + it.id + ". " + it.title, "");
+        out.push("", "### " + it.num + ". " + it.title, "");
         out.push("**Question:** " + it.ask);
         if (it.rec) out.push("", "**Decision:** " + (v._decision || "Not recorded"));
         if (NEEDS_TEXT.indexOf(v._decision) >= 0 && filled(v._changes)) out.push("", "**Agreed:** " + v._changes);
-        if (v._decision === "Needs more information" && filled(v._missing)) out.push("", "**Missing:** " + v._missing);
         var lines = [];
         (it.fields || []).forEach(function (f) {
           if (!visible(f, v)) return;
@@ -455,7 +474,7 @@
         });
         if (lines.length) out.push("") , out.push.apply(out, lines);
         if (filled(v._notes)) out.push("", "**Notes:** " + v._notes);
-        if (v._action === "Yes" && (filled(v._act) || filled(v._owner))) out.push("", "**Action:** " + (v._act || "") + (v._owner ? " (" + v._owner + (v._due ? ", by " + v._due : "") + ")" : ""));
+        if (filled(v._act)) out.push("", "**Action:** " + (v._act || "") + (v._owner ? " (" + v._owner + (v._due ? ", by " + v._due : "") + ")" : ""));
       });
     });
     var acts = actions();
@@ -463,20 +482,20 @@
     if (!acts.length) out.push("No actions recorded.");
     else {
       out.push("| Item | Action | Owner | Due |", "|---|---|---|---|");
-      acts.forEach(function (a) { out.push("| " + a.id + " | " + a.text.replace(/\|/g, "/") + " | " + a.owner.replace(/\|/g, "/") + " | " + a.due + " |"); });
+      acts.forEach(function (a) { out.push("| " + a.num + " | " + a.text.replace(/\|/g, "/") + " | " + a.owner.replace(/\|/g, "/") + " | " + a.due + " |"); });
     }
     return out.join("\n") + "\n";
   }
 
   function csv() {
-    var head = ["Item", "Section", "Title", "Urgent", "Decision", "Agreed or changed", "Missing", "Recorded answers", "Notes", "Action", "Owner", "Due"];
+    var head = ["No.", "Block", "Point", "Priority", "Decision", "What we agreed", "Answers", "Notes", "Action", "Who", "By when"];
     var rows = [head];
     all.forEach(function (it) {
       var v = rec(it.id);
       var ans = (it.fields || []).filter(function (f) { return visible(f, v) && filled(valueText(f, v)); })
         .map(function (f) { return lab(f.label) + valueText(f, v); }).join(" | ");
-      rows.push([it.id, it.section.title, it.title, it.urgent ? "Yes" : "", v._decision || "", v._changes || "", v._missing || "", ans, v._notes || "",
-        v._action === "Yes" ? v._act || "" : "", v._action === "Yes" ? v._owner || "" : "", v._action === "Yes" ? v._due || "" : ""]);
+      rows.push([it.num, it.section.title, it.title, it.urgent ? "Yes" : "", v._decision || "", v._changes || "", ans, v._notes || "",
+        v._act || "", filled(v._act) ? v._owner || "" : "", filled(v._act) ? v._due || "" : ""]);
     });
     return "\ufeff" + rows.map(function (r) { return r.map(function (c) { c = String(c); return /[",\n\r]/.test(c) ? "\"" + c.replace(/"/g, "\"\"") + "\"" : c; }).join(","); }).join("\r\n");
   }
