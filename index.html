@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team meeting: ECHO or In-Person? DCE</title>
+<meta name="claude:search" content="Agenda and note-taking page for a research team meeting on a discrete choice experiment about health professionals' training preferences. Each item shows the question, background evidence and a recommended answer, with fields to record decisions, notes and actions. Ends with a summary, action list and exports. Clean white page with deep teal accents and a dark mode.">
+<meta name="description" content="Agenda, background, recommended answers and shared notes for the study team meeting of the ECHO or In-Person? discrete choice experiment in Ethiopia and Somaliland.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d6b74'/%3E%3Cpath d='M9 11h14M9 16h14M9 21h9' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("dce-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="topline">
+      <p class="study" id="study"></p>
+      <button type="button" class="linkbtn" id="theme">Dark mode</button>
+    </div>
+    <p class="site-title" id="sitetitle">Team meeting</p>
+    <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+    <p class="steplabel"><span id="steplabel"></span> <a href="#summary">Summary and export</a></p>
+  </div>
+  <nav class="secnav" id="secnav" aria-label="Sections"></nav>
+</header>
+
+<main class="wrap">
+  <h1>Decisions before the expert round and the survey</h1>
+  <p class="lead" id="purpose"></p>
+
+  <section class="card howto">
+    <h2>How to use this page</h2>
+    <ol>
+      <li>Fill in the meeting details below. One person takes notes; others can follow along on their own device.</li>
+      <li>For each item, raise the question, look at the recommended answer, and record what the team decides. Follow-up boxes appear only when an answer needs them.</li>
+      <li>Everything saves on this device as you type. At the end, download the minutes and the notes file from the summary.</li>
+      <li>If more than one person took notes, use <em>Merge a notes file</em> to combine them.</li>
+    </ol>
+    <p class="muted small">Items marked <span class="tag urgent">Decide at this meeting</span> hold up the scorecard, translation or think-aloud if they stay open.</p>
+  </section>
+
+  <section class="card" aria-labelledby="mhead">
+    <h2 id="mhead">Meeting details</h2>
+    <div id="meta"></div>
+  </section>
+
+  <div class="toolbar" role="toolbar" aria-label="Show items">
+    <span class="muted small">Show</span>
+    <button type="button" class="chip" data-filter="all" aria-pressed="true">All items</button>
+    <button type="button" class="chip" data-filter="urgent" aria-pressed="false">Decide at this meeting</button>
+    <button type="button" class="chip" data-filter="open" aria-pressed="false">Still open</button>
+    <span class="grow"></span>
+    <button type="button" class="linkbtn" id="expand">Open all background</button>
+    <button type="button" class="linkbtn" id="collapse">Close all</button>
+  </div>
+
+  <div id="agenda"></div>
+
+  <section id="summary" class="sec summary">
+    <h2>Summary and export</h2>
+    <div class="tally" id="tally"></div>
+    <p id="urgentleft"></p>
+
+    <h3>Action list</h3>
+    <div class="scroll">
+      <table id="actions">
+        <thead><tr><th>Item</th><th>Action</th><th>Owner</th><th>Due</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h3>Save and share</h3>
+    <p class="muted small" id="saved">Nothing saved yet.</p>
+    <div class="row">
+      <button type="button" class="btn primary" id="x-md">Download minutes (Markdown)</button>
+      <button type="button" class="btn" id="x-csv">Download decisions (CSV for Excel)</button>
+      <button type="button" class="btn" id="x-json">Download notes file</button>
+      <button type="button" class="btn" id="x-copy">Copy minutes as text</button>
+      <button type="button" class="btn" id="x-print">Print or save as PDF</button>
+    </div>
+
+    <h3>Combine notes</h3>
+    <p class="muted small">A notes file is the JSON file saved above. Merging keeps everything on this device and adds what is in the file; text that differs is kept from both.</p>
+    <div class="row">
+      <button type="button" class="btn" id="i-merge">Merge a notes file</button>
+      <button type="button" class="btn" id="i-replace">Replace with a notes file</button>
+    </div>
+    <p class="status" id="imsg" role="status"></p>
+
+    <div id="sharebox" hidden>
+      <h3>Team sheet</h3>
+      <p class="muted small">Sends a copy of these notes to the study’s Google Sheet, or merges the latest copy someone else sent.</p>
+      <div class="row">
+        <button type="button" class="btn primary" id="s-send">Send to team sheet</button>
+        <button type="button" class="btn" id="s-load">Load latest from team sheet</button>
+      </div>
+      <p class="status" id="smsg" role="status"></p>
+    </div>
+
+    <h3>References</h3>
+    <ol class="refs" id="refs"></ol>
+
+    <p class="row"><button type="button" class="btn danger" id="wipe">Clear all notes on this device</button></p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  London School of Economics and Political Science, with partners in Ethiopia and Somaliland. Notes stay in this browser unless you download or send them.
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/items.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
