@@ -215,6 +215,7 @@
       main.appendChild(sec);
     });
     nav.appendChild(el("a", { href: "#summary" }, "Summary and export"));
+    spy();
 
     var refs = $("#refs");
     window.REFERENCES.forEach(function (r) { refs.appendChild(el("li", {}, r)); });
@@ -273,6 +274,24 @@
     }
   }
 
+  var spyObs;
+  function spy() {
+    if (!("IntersectionObserver" in window)) return;
+    if (spyObs) spyObs.disconnect();
+    var links = $$("#secnav a");
+    spyObs = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (l) {
+          var on = l.getAttribute("href") === "#" + e.target.id;
+          l.setAttribute("aria-current", on ? "true" : "false");
+          if (on) { var n = l.parentNode; n.scrollTo({ left: Math.max(0, l.offsetLeft - n.offsetLeft - 20), behavior: "smooth" }); }
+        });
+      });
+    }, { rootMargin: "-80px 0px -70% 0px" });
+    $$(".sec").forEach(function (s) { spyObs.observe(s); });
+  }
+
   function gcd(a, b) { return b ? gcd(b, a % b) : a; }
   function lcm(a, b) { return a / gcd(a, b) * b; }
   function renderToolValues(it, tool, v) {
@@ -305,7 +324,7 @@
     var total = all.length;
     var recorded = total - counts["s-open"];
     $("#bar").style.width = Math.round(100 * recorded / total) + "%";
-    $("#steplabel").textContent = recorded + " of " + total + " items recorded";
+    $("#steplabel").textContent = recorded + " of " + total + " recorded";
 
     window.SECTIONS.forEach(function (s) {
       var n = s.items.filter(function (it) { return status(it).cls !== "s-open"; }).length;
@@ -523,7 +542,7 @@
     return out;
   }
   function rebuild() {
-    $("#agenda").innerHTML = ""; $("#secnav").innerHTML = ""; $("#refs").innerHTML = "";
+    $("#agenda").innerHTML = ""; $$("#secnav a").forEach(function (a) { a.parentNode.removeChild(a); }); $("#refs").innerHTML = "";
     build();
   }
   function flash(sel, msg) { var e = $(sel); e.textContent = msg; }
@@ -568,6 +587,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     build(); themeLabel();
+    if (window.matchMedia) { var mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", themeLabel); }
     document.addEventListener("input", function (e) { if (e.target.type !== "radio" && e.target.type !== "checkbox") onInput(e); });
     document.addEventListener("change", function (e) { if (e.target.type === "radio" || e.target.type === "checkbox") onInput(e); });
     document.addEventListener("click", onClick);
