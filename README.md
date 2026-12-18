@@ -2,9 +2,9 @@
 
 Agenda and note-taking site for the study team meeting of *ECHO or In-Person? Health Professionals' Preferences for Scalable Training in Ethiopia and Somaliland: A Discrete Choice Experiment* (London School of Economics and Political Science, with partners in Ethiopia and Somaliland).
 
-A one-hour Zoom agenda for Rocco, Mesfin and Meskerem: 19 points in five timed blocks, each with the question, a suggested answer with evidence, and boxes for the decision, notes and an action with who and by when. Follow-up boxes appear only when an answer needs them, and the page warns when answers do not fit together. A further 23 points that can be settled by email are listed at the end with their suggested answers.
+A one-hour Zoom agenda for Rocco, Mesfin and Meskerem: 18 points in four timed blocks (50 minutes), each with the question, a one-line suggested answer (reasons behind a click), and boxes for the decision, notes and an action with who and by when. Follow-up boxes appear only when an answer needs them, and the page warns when answers do not fit together. A further 23 points to settle by email sit in a closed list at the end.
 
-The running order is set in `window.AGENDA` near the end of `js/items.js`; move a point into or out of a block by its id. The names offered for actions are in `window.PEOPLE`.
+The running order is set in `window.AGENDA` and the one-line answers in `window.SHORT`, near the end of `js/items.js`. The names offered for actions are in `window.PEOPLE`.
 
 ## How notes are saved
 

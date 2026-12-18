@@ -17,7 +17,7 @@
     title: "Team meeting: decisions before the expert round and the survey",
     study: "ECHO or In-Person? Health Professionals\u2019 Preferences for Scalable Training in Ethiopia and Somaliland",
     date: "2026-12-18",
-    purpose: "One hour on Zoom with Rocco, Mesfin and Meskerem. LSE ethics approval is in place; these are the decisions we need before the expert scorecard goes out, the survey is translated and the think-aloud interviews start. Each point has the question, a suggested answer with its evidence, and space for what we agree."
+    purpose: "One hour on Zoom with Rocco, Mesfin and Meskerem. Ethics approval is in place from LSE, Ethiopia and Somaliland. These are the decisions we need before the expert scorecard goes out, the survey is translated and the think-aloud interviews start. Each point has a suggested answer; the reasons are one click away."
   };
 
   window.SECTIONS = [
@@ -27,30 +27,10 @@
     intro: "These items set the earliest date the survey can open, so they come first.",
     items: [
 
-    { id: "G1", urgent: true, title: "Local ethics approval in Ethiopia and Somaliland",
-      ask: "Do we need ethics or research approval in Ethiopia and in Somaliland on top of the LSE approval, and who submits it?",
-      why: "<p>LSE approval covers LSE\u2019s responsibility as sponsor. It does not replace review in the host country. In Ethiopia, the EPHI Institutional Review Board states that human participants research and international collaborations that transfer data need its review, or the review of another accredited institutional board; it lists a pre-review of about 5 to 10 working days, expedited review of 10 to 20 working days, and full board decisions in 30 to 45 days (" + ref("EPHI IRB procedures", "https://irb.ephi.gov.et/en/proceedures") + "). It asks for collaboration agreements, data transfer agreements and letters of support with the protocol.</p><p>In Somaliland, published studies report approval from the Ministry of Health Development, for example approval MOHD/DG/2/1034/2023 in a study of hypertension clinics (" + ref("Pan African Medical Journal", "https://www.panafrican-med-journal.com/content/article/54/82/full/") + ").</p>",
-      rec: "<p>Treat both as required unless a partner confirms in writing that they are not. In Ethiopia, submit through the partner university\u2019s board (usually faster than EPHI) and ask for expedited review as an anonymous, minimal-risk survey. In Somaliland, send a letter with the protocol and LSE approval to the Ministry of Health Development research directorate. Submit both in the first week of January, using the LSE-approved documents so the content matches.</p>",
-      fields: [
-        { id: "eth_route", type: "single", label: "Ethiopia: which route?", other: true,
-          options: ["Partner university institutional review board", "EPHI institutional review board", "Regional health bureau permission letter only", "Not needed (partner confirms in writing)"] },
-        { id: "eth_board", type: "text", label: "Name of the board or university", showIf: { f: "eth_route", in: ["Partner university institutional review board"] } },
-        { id: "eth_confirm", type: "text", label: "Who confirmed it is not needed, and where is that in writing?", showIf: { f: "eth_route", in: ["Not needed (partner confirms in writing)"] } },
-        { id: "eth_status", type: "single", label: "Ethiopia: status", inline: true, options: ["Not started", "Being prepared", "Submitted", "Approved"],
-          showIf: { f: "eth_route", in: ["Partner university institutional review board", "EPHI institutional review board", "Regional health bureau permission letter only", "__other"] } },
-        { id: "som_route", type: "single", label: "Somaliland: which route?", other: true,
-          options: ["Ministry of Health Development research approval", "Partner university ethics committee", "Not needed (partner confirms in writing)"] },
-        { id: "som_confirm", type: "text", label: "Who confirmed it is not needed, and where is that in writing?", showIf: { f: "som_route", in: ["Not needed (partner confirms in writing)"] } },
-        { id: "som_status", type: "single", label: "Somaliland: status", inline: true, options: ["Not started", "Being prepared", "Submitted", "Approved"],
-          showIf: { f: "som_route", in: ["Ministry of Health Development research approval", "Partner university ethics committee", "__other"] } },
-        { id: "lead", type: "text", label: "Who prepares the submissions?" }
-      ]
-    },
-
     { id: "G2", title: "One LSE amendment for all changes since approval",
       ask: "Which changes go into an amendment to the LSE Research Ethics Review Board, and when do we send it?",
       why: "<p>Since approval we have drafted a think-aloud information sheet (there was none), changed the think-aloud consent to verbal consent recorded by the interviewer, and added a thank-you payment. Other items on this agenda may add more: health officers as a cadre, a Somali version, a pilot wave, a respondent incentive. The protocol says major changes go back to the LSE board.</p>",
-      rec: "<p>Send one amendment after this meeting that covers everything decided today, rather than several small ones. Translated documents can follow as a minor amendment once the back translation is done. Changes to wording that do not alter what participants are told or what data are collected do not need an amendment.</p>",
+      rec: "<p>Send one amendment after this meeting that covers everything decided today, rather than several small ones. Send the same changes to the Ethiopian and Somaliland ethics committees if their approvals require it. Translated documents can follow as a minor amendment once the back translation is done. Changes to wording that do not alter what participants are told or what data are collected do not need an amendment.</p>",
       fields: [
         { id: "items", type: "multi", label: "What goes into the amendment?", other: true,
           options: ["Think-aloud information sheet", "Verbal consent for think-aloud", "Think-aloud thank-you payment", "Health officers as an eligible cadre", "Somali and Amharic versions", "Pilot wave before the main survey", "Respondent incentive or prize draw", "Extra background questions"] },
@@ -266,7 +246,7 @@
     { id: "E3", title: "Return contact and deadline for the scorecard",
       ask: "Who is the return contact for the scorecard, and by what date should experts reply?",
       why: "<p>The scorecard site has placeholders for the contact name, email and return date (in <code>config.js</code>). The return date sets when the NGENE design can be built.</p>",
-      rec: "<p>Use a study mailbox rather than a personal one, and give experts two weeks. Sending before the holidays and asking for replies by mid-January allows for the break.</p>",
+      rec: "<p>Use Mesfin Genie, mesfin.genie@newcastle.edu.au, as the contact, and give experts two weeks. Sending before the holidays and asking for replies by mid-January allows for the break.</p>",
       fields: [
         { id: "name", type: "text", label: "Contact name" },
         { id: "email", type: "text", label: "Contact email" },
@@ -515,11 +495,10 @@
 
     { id: "R3", title: "Timeline",
       ask: "What are the dates for each step from now to the end of data collection?",
-      why: "<p>The steps depend on each other: local approvals and the expert round must finish before the design is built; the think-aloud must finish before translation; the pilot must finish before the main design.</p>",
+      why: "<p>The steps depend on each other: the expert round must finish before the design is built; the think-aloud must finish before translation; the pilot must finish before the main design.</p>",
       rec: "<p>Agree dates for each step today and check they are in order. The site warns you if a later step is set before an earlier one.</p>",
       fields: [
         { id: "expert", type: "date", label: "Expert scorecard returned" },
-        { id: "approval", type: "date", label: "Local approvals in place" },
         { id: "ta_end", type: "date", label: "Think-aloud finished" },
         { id: "transl", type: "date", label: "Translations finished" },
         { id: "pilot", type: "date", label: "Pilot wave finished" },
@@ -527,9 +506,9 @@
         { id: "close", type: "date", label: "Main survey closes" }
       ],
       check: function (v) {
-        var names = { expert: "expert scorecard", approval: "local approvals", ta_end: "think-aloud", transl: "translations", pilot: "pilot wave", launch: "main launch", close: "survey close" };
+        var names = { expert: "expert scorecard", ta_end: "think-aloud", transl: "translations", pilot: "pilot wave", launch: "main launch", close: "survey close" };
         var w = [];
-        [["expert", "pilot"], ["approval", "pilot"], ["ta_end", "transl"], ["transl", "pilot"], ["pilot", "launch"], ["approval", "launch"], ["launch", "close"]].forEach(function (p) {
+        [["expert", "pilot"], ["ta_end", "transl"], ["transl", "pilot"], ["pilot", "launch"], ["launch", "close"]].forEach(function (p) {
           if (v[p[0]] && v[p[1]] && v[p[1]] < v[p[0]]) w.push("The " + names[p[1]] + " is set before the " + names[p[0]] + ".");
         });
         if (v.launch && v.close && (new Date(v.close) - new Date(v.launch)) / 864e5 < 21) w.push("Less than three weeks of data collection leaves little time for reminders.");
@@ -590,12 +569,33 @@
   /* The meeting itself: timed blocks and the items raised in each.
      Items not listed here appear at the end under "For later, by email". */
   window.AGENDA = [
-    { id: "b1", title: "Approvals", mins: 10, items: ["G1", "G2"] },
-    { id: "b2", title: "Money, language and recognition", mins: 15, items: ["A2", "A3", "A4", "A5", "A7", "A8"] },
-    { id: "b3", title: "Expert panel", mins: 10, items: ["E1", "E2", "E3"] },
-    { id: "b4", title: "Survey and think-aloud", mins: 15, items: ["S1", "S2", "D2", "T1", "T2"] },
-    { id: "b5", title: "Invitations, dates and anything else", mins: 10, items: ["R1", "R3", "X1"] }
+    { id: "b1", title: "Features and money", mins: 15, items: ["A2", "A3", "A4", "A5", "A7", "A8"] },
+    { id: "b2", title: "Expert panel", mins: 10, items: ["E1", "E2", "E3"] },
+    { id: "b3", title: "Survey and think-aloud", mins: 15, items: ["S1", "S2", "D2", "T1", "T2"] },
+    { id: "b4", title: "Amendment, invitations and dates", mins: 10, items: ["G2", "R1", "R3", "X1"] }
   ];
+
+  /* One-line suggested answers shown on the meeting page. The full reasoning
+     stays in rec and why above, behind "Why we suggest this". */
+  window.SHORT = {
+    A2: "Seven at most. Cut to six if the think-aloud shows people skipping features, and update the protocol wording.",
+    A3: "Use the government daily rate as the higher allowance and half of it as the lower. Do not use NGO rates.",
+    A4: "Ask two or three partners for the rate they last paid, in US dollars. Use the most common as the higher level and half of it as the lower.",
+    A5: "Keep a fee only if it is believable in both countries. If not, money runs from free to two allowance levels.",
+    A7: "Ethiopia: \u201cthe local language of your region\u201d. Somaliland: Somali. Middle level: English teaching with local-language discussion.",
+    A8: "Keep \u201cCPD credits accepted for licence renewal\u201d. Drop \u201ccounts toward promotion\u201d unless we can name where it happens.",
+    E1: "10 to 16 people, at least four per country: clinicians, educators or CPD providers, regulators, ECHO organisers and one DCE methodologist.",
+    E2: "Two rounds. Round 2 covers only features with an I-CVI between 0.50 and 0.78.",
+    E3: "Contact: Mesfin Genie, mesfin.genie@newcastle.edu.au. Two weeks to reply, with a mid-January deadline.",
+    S1: "Include Ethiopian health officers as a separate cadre, and add them to the amendment if the current wording does not cover them.",
+    S2: "English and Amharic in Ethiopia, English and Somali in Somaliland. Translate only after the think-aloud has fixed the English.",
+    D2: "Yes: 30 to 50 people per country over one to two weeks, to set the NGENE priors.",
+    T1: "One interviewer per country who speaks the local language. Mesfin joins the first two interviews in each country.",
+    T2: "Airtime or mobile money (telebirr, Zaad) sent the same day, with the same value in both countries.",
+    G2: "One LSE amendment after this meeting covering everything agreed today.",
+    R1: "One sending partner per country, a separate channel code in each link, and two reminders.",
+    R3: "Agree a date for each step. The page warns if the order does not work."
+  };
   window.PEOPLE = ["Rocco", "Mesfin", "Meskerem", "Country partner"];
 
   window.REFERENCES = [
@@ -605,7 +605,6 @@
     "Cho YI, Johnson TP, VanGeest JB (2013). Enhancing surveys of health care professionals: a meta-analysis of techniques to improve response. Evaluation and the Health Professions, 36(3):382-407.",
     "de Bekker-Grob EW, Donkers B, Jonker MF, Stolk EA (2015). Sample size requirements for discrete-choice experiments in healthcare: a practical guide. The Patient, 8(5):373-384.",
     "Diamond IR, et al. (2014). Defining consensus: a systematic review recommends methodologic criteria for reporting of Delphi studies. Journal of Clinical Epidemiology, 67(4):401-409.",
-    "EPHI Institutional Review Board. Protocol submission guideline and procedure. <a href=\"https://irb.ephi.gov.et/en/proceedures\" target=\"_blank\" rel=\"noopener\">irb.ephi.gov.et</a>",
     "Federal Democratic Republic of Ethiopia (2024). Personal Data Protection Proclamation No. 1321/2024.",
     "Federal Democratic Republic of Ethiopia (2025). Directive No. 1111 on per diem payment for government employees.",
     "Federal Ministry of Health, Ethiopia (2018). Directive on continuing professional development for health professionals.",

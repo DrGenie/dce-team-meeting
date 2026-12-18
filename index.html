@@ -37,7 +37,7 @@
   <section class="card plan" aria-labelledby="phead">
     <h2 id="phead">Running order</h2>
     <ol class="runorder" id="runorder"></ol>
-    <p class="muted small">One person takes notes here; it saves as you type. Points marked <span class="tag urgent">Priority</span> hold up the scorecard, translation or interviews if left open. Anything not reached goes to the follow-up list at the end.</p>
+    <p class="muted small">One person takes notes here; it saves as you type. Points marked <span class="tag urgent">Priority</span> hold up the scorecard, translation or interviews if left open.</p>
   </section>
 
   <section class="card" aria-labelledby="mhead">
@@ -45,11 +45,6 @@
     <div id="meta"></div>
   </section>
 
-  <div class="toolbar">
-    <span class="grow"></span>
-    <button type="button" class="linkbtn" id="expand">Open all background</button>
-    <button type="button" class="linkbtn" id="collapse">Close all</button>
-  </div>
 
   <div id="agenda"></div>
 
@@ -98,9 +93,11 @@
   </section>
 
   <section class="sec" id="sec-later">
-    <h2>For later, by email <span class="count" id="latercount"></span></h2>
-    <p class="muted">Points that need an answer before launch but not on this call. Each has a suggested answer to agree by email.</p>
-    <div id="later"></div>
+    <details class="more">
+      <summary>Other points to settle by email (<span id="latercount"></span>)</summary>
+      <p class="muted small">Not for this call. Each has a suggested answer.</p>
+      <div id="later"></div>
+    </details>
   </section>
 
   <section class="sec">

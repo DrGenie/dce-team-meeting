@@ -184,3 +184,8 @@ th { font-weight: 600; background: var(--soft); }
 details.more { border: 0; margin-top: 18px; }
 details.more > summary { color: var(--acc); }
 .stdbox .field[data-f=_due] input { max-width: 200px; }
+
+.sugg { margin: 0 0 8px; padding: 10px 14px; background: var(--tint); border-radius: 8px; }
+.sugg span { font-weight: 700; color: var(--acc); margin-right: 4px; }
+.item details.why .body { font-size: 16px; }
+#sec-later details.more > summary { font-size: 18px; }

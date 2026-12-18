@@ -62,7 +62,7 @@
       f.push({ id: "_changes", type: "textarea", label: "What we agreed", std: true, showIf: { f: "_decision", in: NEEDS_TEXT } });
     }
     f.push({ id: "_notes", type: "textarea", label: "Notes", std: true, rows: 2 });
-    f.push({ id: "_act", type: "text", label: "Action, if any", std: true, placeholder: "For example: ask the partner for the per diem rate" });
+    f.push({ id: "_act", type: "text", label: "Action, if any", std: true, placeholder: "Leave blank if none" });
     f.push({ id: "_owner", type: "single", label: "Who", inline: true, options: PEOPLE, std: true, showIf: { f: "_act", filled: true } });
     f.push({ id: "_due", type: "date", label: "By when", std: true, showIf: { f: "_act", filled: true } });
     return f;
@@ -162,23 +162,29 @@
       "<span class=\"tag status\" data-status></span></div>";
     card.appendChild(head);
     card.appendChild(el("p", { "class": "ask" }, esc(it.ask)));
-    if (it.why) {
+    var SH = window.SHORT || {};
+    if (SH[it.id]) {
+      card.appendChild(el("p", { "class": "sugg" }, "<span>Suggested</span> " + esc(SH[it.id])));
+      var dw = el("details", { "class": "why" });
+      dw.innerHTML = "<summary>Why we suggest this</summary><div class=\"body\">" + (it.rec || "") + (it.why || "") + "</div>";
+      card.appendChild(dw);
+    } else if (it.why) {
       var d1 = el("details", { "class": "why" });
       d1.innerHTML = "<summary>Background and evidence</summary><div class=\"body\">" + it.why + "</div>";
       card.appendChild(d1);
     }
-    if (it.rec) {
+    if (it.rec && !SH[it.id]) {
       var d2 = el("details", { "class": "rec", open: "" });
       d2.innerHTML = "<summary>Suggested answer</summary><div class=\"body\">" + it.rec + "</div>";
       card.appendChild(d2);
     }
-    var tool = renderTool(it); if (tool) card.appendChild(tool);
+    var tool = SH[it.id] ? null : renderTool(it); if (tool) card.appendChild(tool);
     var form = el("div", { "class": "record" });
     form.appendChild(el("p", { "class": "rlabel" }, "What we agree"));
     var own = el("div", { "class": "own" }), std = el("div", { "class": "stdbox" });
     (it.fields || []).forEach(function (f) { own.appendChild(renderField(it, f)); });
     standardFields(it).forEach(function (f) { std.appendChild(renderField(it, f)); });
-    if ((it.fields || []).length) form.appendChild(own);
+    if ((it.fields || []).length && !SH[it.id]) form.appendChild(own);
     form.appendChild(std);
     form.appendChild(el("p", { "class": "warn itemwarn", "data-itemwarn": "", role: "status" }));
     card.appendChild(form);
@@ -238,7 +244,7 @@
       later.innerHTML = "";
       LATER.forEach(function (it) {
         var d = el("details", { "class": "lateritem" });
-        d.innerHTML = "<summary>" + esc(it.title) + "</summary><div class=\"body\"><p><strong>" + esc(it.ask) + "</strong></p>" + it.rec + (it.why ? "<p class=\"muted small\">Background</p>" + it.why : "") + "</div>";
+        d.innerHTML = "<summary>" + esc(it.title) + "</summary><div class=\"body\"><p><strong>" + esc(it.ask) + "</strong></p>" + it.rec + "</div>";
         later.appendChild(d);
       });
       $("#latercount").textContent = LATER.length;
