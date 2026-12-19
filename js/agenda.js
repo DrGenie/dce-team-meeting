@@ -153,16 +153,16 @@ window.ITEMS = [
 ];
 
 window.SOURCES = [
-  "Bliemer MCJ, Collins AT (2016). On determining priors for the generation of efficient stated choice experimental designs. Journal of Choice Modelling, 21:10\u201314.",
-  "Diamond IR, et al. (2014). Defining consensus: a systematic review recommends methodologic criteria for reporting of Delphi studies. Journal of Clinical Epidemiology, 67(4):401\u2013409.",
+  "Bliemer MCJ, Collins AT (2016). On determining priors for the generation of efficient stated choice experimental designs. Journal of Choice Modelling, 21:10-14.",
+  "Diamond IR, et al. (2014). Defining consensus: a systematic review recommends methodologic criteria for reporting of Delphi studies. Journal of Clinical Epidemiology, 67(4):401-409.",
   "Federal Democratic Republic of Ethiopia (2025). Directive No. 1111 on per diem payment for government employees.",
   "Federal Ministry of Health, Ethiopia (2018). Directive on continuing professional development for health professionals.",
-  "Johnson FR, et al. (2013). Constructing experimental designs for discrete-choice experiments. Value in Health, 16(1):3\u201313.",
-  "Lamba S, et al. (2021). Stated job preferences of three health worker cadres in Ethiopia: a discrete choice experiment. Health Policy and Planning, 36(9):1418\u20131427.",
-  "Lynn MR (1986). Determination and quantification of content validity. Nursing Research, 35(6):382\u2013385.",
-  "Mangham LJ, Hanson K, McPake B (2009). How to do (or not to do) \u2026 Designing a discrete choice experiment for application in a low-income country. Health Policy and Planning, 24(2):151\u2013158.",
-  "Polit DF, Beck CT, Owen SV (2007). Is the CVI an acceptable indicator of content validity? Research in Nursing and Health, 30(4):459\u2013467.",
-  "Vian T, et al. (2013). Perceptions of per diems in the health sector: evidence and implications. Health Policy and Planning, 28(3):237\u2013246.",
-  "Wild D, et al. (2005). Principles of good practice for the translation and cultural adaptation process for patient-reported outcomes measures. Value in Health, 8(2):94\u2013104.",
+  "Johnson FR, et al. (2013). Constructing experimental designs for discrete-choice experiments. Value in Health, 16(1):3-13.",
+  "Lamba S, et al. (2021). Stated job preferences of three health worker cadres in Ethiopia: a discrete choice experiment. Health Policy and Planning, 36(9):1418-1427.",
+  "Lynn MR (1986). Determination and quantification of content validity. Nursing Research, 35(6):382-385.",
+  "Mangham LJ, Hanson K, McPake B (2009). How to do (or not to do) \u2026 Designing a discrete choice experiment for application in a low-income country. Health Policy and Planning, 24(2):151-158.",
+  "Polit DF, Beck CT, Owen SV (2007). Is the CVI an acceptable indicator of content validity? Research in Nursing and Health, 30(4):459-467.",
+  "Vian T, et al. (2013). Perceptions of per diems in the health sector: evidence and implications. Health Policy and Planning, 28(3):237-246.",
+  "Wild D, et al. (2005). Principles of good practice for the translation and cultural adaptation process for patient-reported outcomes measures. Value in Health, 8(2):94-104.",
   "Willis GB (2005). Cognitive Interviewing: A Tool for Improving Questionnaire Design. Sage."
 ];

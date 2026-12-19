@@ -45,7 +45,7 @@
         "<span class=\"zlocal\" style=\"left:" + pct(line) + "\">" + local + "</span></div></div>";
     }).join("");
     html += "<div class=\"zrow\"><span class=\"zname\"></span><div style=\"position:relative;height:16px\">" +
-      [3, 6, 9, 12, 15, 18, 21].map(function (h) { return "<span class=\"ztick\" style=\"top:0;left:" + pct(h) + "\">" + pad(h % 24) + ":00</span>"; }).join("") +
+      [3, 6, 9, 12, 15, 18, 21].map(function (h) { return "<span class=\"ztick" + (h % 6 ? " minor" : "") + "\" style=\"top:0;left:" + pct(h) + "\">" + pad(h % 24) + ":00</span>"; }).join("") +
       "</div></div><p class=\"zkey\"><i></i>08:00 to 18:00 local time. Hours along the bottom are London time.</p>";
     $("#zones").innerHTML = html;
   }
@@ -72,7 +72,7 @@
     var t = startMin + 3 * 60, rows = [], nav = [];
     ITEMS.forEach(function (it, i) {
       var from = hm(t), to = hm(t + it.mins); t += it.mins;
-      rows.push("<tr><td>" + (i + 1) + "</td><td><a href=\"#" + it.id + "\">" + esc(it.title) + "</a>" + (it.decision ? "<span class=\"dec\">decision needed</span>" : "") + "</td><td class=\"r\">" + from + "\u2013" + to + "</td></tr>");
+      rows.push("<tr><td>" + (i + 1) + "</td><td><a href=\"#" + it.id + "\">" + esc(it.title) + "</a>" + (it.decision ? "<span class=\"dec\">decision needed</span>" : "") + "</td><td class=\"r\">" + from + " to " + to + "</td></tr>");
       nav.push("<li><a href=\"#" + it.id + "\" data-nav=\"" + it.id + "\"><span>" + (i + 1) + "</span><span>" + esc(it.title) + " <span class=\"dot\" data-dot=\"" + it.id + "\"></span></span></a></li>");
     });
     $("#agenda").innerHTML = rows.join("");
