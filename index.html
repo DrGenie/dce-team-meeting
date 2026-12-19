@@ -3,117 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Team meeting: ECHO or In-Person? DCE</title>
-<meta name="claude:search" content="Agenda and note-taking page for a research team meeting on a discrete choice experiment about health professionals' training preferences. Each item shows the question, background evidence and a recommended answer, with fields to record decisions, notes and actions. Ends with a summary, action list and exports. Clean white page with deep teal accents and a dark mode.">
-<meta name="description" content="Agenda, background, recommended answers and shared notes for the study team meeting of the ECHO or In-Person? discrete choice experiment in Ethiopia and Somaliland.">
+<title>Study team meeting, 21 December 2026</title>
+<meta name="claude:search" content="Meeting paper for a research team call about a discrete choice experiment on health workers' training preferences. Each agenda item has background, the author's proposal and boxes for each reader's view, which can be emailed to the author at the end. Includes a time-zone chart and a study-stage strip. White document layout with a dark blue masthead.">
+<meta name="description" content="Agenda and comment form for the ECHO or In-Person? study team meeting on Monday 21 December 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d6b74'/%3E%3Cpath d='M9 11h14M9 16h14M9 21h9' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231f3f63'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h10' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <script>try{var t=localStorage.getItem("dce-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <div class="topline">
-      <p class="study" id="study"></p>
-      <button type="button" class="linkbtn" id="theme">Dark mode</button>
+
+<header class="mast">
+  <div class="mast-in">
+    <div class="mast-top">
+      <p class="kicker" id="study"></p>
+      <button type="button" class="ghost" id="theme">Dark</button>
     </div>
-    <p class="site-title" id="sitetitle">Team meeting</p>
+    <h1><span id="mtitle"></span><span class="date" id="mdate"></span></h1>
+    <div class="times" id="times"></div>
+    <div class="zones" id="zones" aria-label="Meeting time across the three cities"></div>
   </div>
 </header>
-<div class="navbar">
-  <div class="progress" aria-hidden="true"><div id="bar"></div></div>
-  <nav class="secnav" id="secnav" aria-label="Sections">
-    <span class="steplabel" id="steplabel"></span>
+
+<div class="page">
+  <nav class="side" aria-label="Agenda">
+    <p class="side-h">Agenda</p>
+    <ol id="sidenav"></ol>
+    <p class="side-progress" id="progress"></p>
+    <a class="side-send" href="#send">Send my comments</a>
   </nav>
+
+  <main id="main">
+    <section class="intro">
+      <div id="intro"></div>
+      <p class="byline">Mesfin</p>
+      <p class="links" id="links"></p>
+    </section>
+
+    <section class="stages" aria-labelledby="stg">
+      <h2 id="stg" class="small-h">Where this meeting sits in the study</h2>
+      <ol id="stages"></ol>
+    </section>
+
+    <section class="who" aria-labelledby="whoh">
+      <h2 id="whoh" class="small-h">Your name</h2>
+      <p class="muted">So I know whose comments are whose.</p>
+      <div class="pick" id="whopick"></div>
+      <input type="text" id="whoother" placeholder="Your name" hidden>
+    </section>
+
+    <section aria-labelledby="agh">
+      <h2 id="agh" class="small-h">Agenda at a glance</h2>
+      <table class="agenda">
+        <thead><tr><th>No.</th><th>Item</th><th class="r" id="tzhead">Addis Ababa</th></tr></thead>
+        <tbody id="agenda"></tbody>
+      </table>
+    </section>
+
+    <div id="items"></div>
+
+    <section class="send" id="send" aria-labelledby="sendh">
+      <h2 id="sendh">Send your comments</h2>
+      <p>Pressing the button opens your email app with everything you wrote, addressed to <a id="mailto-plain"></a>. Check it, then press send in your email app. If no email app opens, copy your comments or download them and email them to me.</p>
+      <div class="field">
+        <label for="general">Anything else for me (optional)</label>
+        <textarea id="general" rows="3"></textarea>
+      </div>
+      <p class="count" id="count"></p>
+      <div class="btns">
+        <button type="button" class="btn main" id="b-mail">Email my comments to Mesfin</button>
+        <button type="button" class="btn" id="b-copy">Copy</button>
+        <button type="button" class="btn" id="b-dl">Download</button>
+        <button type="button" class="btn" id="b-view">Preview</button>
+      </div>
+      <p class="note" id="msg" role="status"></p>
+      <pre class="preview" id="preview" hidden></pre>
+      <p class="fine">Your comments are kept in this browser as you type, so you can close the page and come back. They are not sent anywhere until you send the email. <button type="button" class="linkish" id="b-clear">Clear my comments</button></p>
+    </section>
+
+    <section class="sources">
+      <details>
+        <summary>Sources cited</summary>
+        <ol id="sources"></ol>
+      </details>
+    </section>
+  </main>
 </div>
 
-<main class="wrap">
-  <h1>Decisions before the expert round and the survey</h1>
-  <p class="lead" id="purpose"></p>
+<footer class="foot">London School of Economics and Political Science and the University of Newcastle, with partners in Ethiopia and Somaliland.</footer>
 
-  <section class="card plan" aria-labelledby="phead">
-    <h2 id="phead">Running order</h2>
-    <ol class="runorder" id="runorder"></ol>
-    <p class="muted small">One person takes notes here; it saves as you type. Points marked <span class="tag urgent">Priority</span> hold up the scorecard, translation or interviews if left open.</p>
-  </section>
-
-  <section class="card" aria-labelledby="mhead">
-    <h2 id="mhead">Meeting details</h2>
-    <div id="meta"></div>
-  </section>
-
-
-  <div id="agenda"></div>
-
-  <section id="summary" class="sec summary">
-    <h2>Wrap-up</h2>
-    <div class="tally" id="tally"></div>
-    <p id="urgentleft"></p>
-
-    <h3>Actions</h3>
-    <div class="scroll">
-      <table id="actions">
-        <thead><tr><th>No.</th><th>Action</th><th>Who</th><th>By when</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-
-    <h3>Save the notes</h3>
-    <p class="muted small" id="saved">Nothing saved yet.</p>
-    <div class="row">
-      <button type="button" class="btn primary" id="x-copy">Copy minutes</button>
-      <button type="button" class="btn" id="x-md">Download minutes</button>
-      <button type="button" class="btn" id="x-csv">Download as spreadsheet</button>
-      <button type="button" class="btn" id="x-print">Print or PDF</button>
-    </div>
-
-    <details class="more">
-      <summary>More options</summary>
-      <div class="body">
-        <p class="muted small">The notes file keeps everything typed here. Load it on another device, or merge in someone else's notes; text that differs is kept from both.</p>
-        <div class="row">
-          <button type="button" class="btn" id="x-json">Download notes file</button>
-          <button type="button" class="btn" id="i-merge">Merge a notes file</button>
-          <button type="button" class="btn" id="i-replace">Replace with a notes file</button>
-        </div>
-        <p class="status" id="imsg" role="status"></p>
-        <div id="sharebox" hidden>
-          <div class="row">
-            <button type="button" class="btn" id="s-send">Send to team sheet</button>
-            <button type="button" class="btn" id="s-load">Load latest from team sheet</button>
-          </div>
-          <p class="status" id="smsg" role="status"></p>
-        </div>
-        <p class="row"><button type="button" class="btn danger" id="wipe">Clear all notes on this device</button></p>
-      </div>
-    </details>
-  </section>
-
-  <section class="sec" id="sec-later">
-    <details class="more">
-      <summary>Other points to settle by email (<span id="latercount"></span>)</summary>
-      <p class="muted small">Not for this call. Each has a suggested answer.</p>
-      <div id="later"></div>
-    </details>
-  </section>
-
-  <section class="sec">
-    <details class="more">
-      <summary>References</summary>
-      <ol class="refs" id="refs"></ol>
-    </details>
-  </section>
-</main>
-
-<footer class="wrap foot">
-  London School of Economics and Political Science, with partners in Ethiopia and Somaliland. Notes stay in this browser unless you download or send them.
-</footer>
-
-<script src="js/config.js"></script>
-<script src="js/items.js"></script>
+<script src="js/agenda.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

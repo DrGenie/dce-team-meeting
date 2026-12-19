@@ -1,58 +1,35 @@
-# Team meeting: ECHO or In-Person? DCE
+# Study team meeting, Monday 21 December 2026
 
-Agenda and note-taking site for the study team meeting of *ECHO or In-Person? Health Professionals' Preferences for Scalable Training in Ethiopia and Somaliland: A Discrete Choice Experiment* (London School of Economics and Political Science, with partners in Ethiopia and Somaliland).
+Meeting paper and comment form for the *ECHO or In-Person?* study team (Rocco Friebel, Meskerem Kebede, Mesfin Genie).
 
-A one-hour Zoom agenda for Rocco, Mesfin and Meskerem: 18 points in four timed blocks (50 minutes), each with the question, a one-line suggested answer (reasons behind a click), and boxes for the decision, notes and an action with who and by when. Follow-up boxes appear only when an answer needs them, and the page warns when answers do not fit together. A further 23 points to settle by email sit in a closed list at the end.
+Meeting time: 09:00 London (GMT), 12:00 Addis Ababa (EAT), 20:00 Sydney (AEDT), on Zoom, 60 minutes.
 
-The running order is set in `window.AGENDA` and the one-line answers in `window.SHORT`, near the end of `js/items.js`. The names offered for actions are in `window.PEOPLE`.
+## What the page does
 
-## How notes are saved
-
-- Everything typed saves in the browser on that device as you go. Closing the page keeps it.
-- The summary at the end lists the decisions and the action list, and offers:
-  - **Copy minutes** and **Download minutes** (Markdown, pastes into Word or an email)
-  - **Download as spreadsheet** (CSV, opens in Excel)
-  - **Print or save as PDF**
-- Under **More options**: download the full notes file (JSON), merge someone else's file, or clear the page.
-
-### Optional: one shared Google Sheet
-
-To collect notes from several devices without passing files around, deploy `apps-script/Code.gs` (steps at the top of that file) and paste the web app URL into `js/config.js`:
-
-```js
-endpoint: "https://script.google.com/macros/s/XXXX/exec",
-```
-
-The summary then shows **Send to team sheet** and **Load latest from team sheet**. Anyone with the site address could send to the sheet, so keep the address within the team.
+- Sets out eleven agenda items, each with a short background, what Mesfin suggests, and what we need to agree on the day. Items that hold up the scorecard, think-aloud interviews or translation are marked "decision needed".
+- Shows the meeting time in the three cities on a 24-hour chart, and where the meeting sits in the study.
+- Gives each reader a "Your view" box under each item: agree, agree with changes or see it differently, a few short fields where a number or name is needed, and a comment box.
+- At the end, "Email my comments to Mesfin" opens the reader's email app with everything they wrote, addressed to mesfin.genie@newcastle.edu.au. Long comments are copied to the clipboard to paste in. Copy and Download (text file) are there as fallbacks.
+- Comments are kept in the reader's own browser until they send them. Nothing is collected by the site.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
 | `index.html` | Page shell |
-| `css/style.css` | Layout and colours (light and dark), print layout |
-| `js/config.js` | Optional Google Sheet address and the storage key |
-| `js/items.js` | All agenda content: questions, background, recommended answers, fields and checks. Edit this file to change wording |
-| `js/app.js` | Builds the page, conditional fields, checks, saving, merging and export |
-| `apps-script/Code.gs` | Optional Google Apps Script for the shared sheet |
+| `css/style.css` | Layout, colours (light and dark), print layout |
+| `js/agenda.js` | All wording: meeting details, time zones, study stages, agenda items, sources. Edit this file to change content |
+| `js/app.js` | Builds the page, saves comments in the browser, builds and sends the email |
 
-No build step and no libraries. The only outside request is for the Google Fonts stylesheet.
+No build step and no libraries. Fonts (Newsreader and IBM Plex Sans) load from Google Fonts.
 
 ## Publish on GitHub Pages
 
-1. Create a new repository (details below). GitHub Pages works on public repositories with a free account; private repositories need a paid plan.
-2. Upload all files in this folder to the root of the repository (Add file > Upload files), keeping the `css`, `js` and `apps-script` folders.
-3. Settings > Pages > Build and deployment: Source **Deploy from a branch**, Branch **main**, folder **/ (root)**. Save.
-4. After a minute the site is live at `https://<your-username>.github.io/dce-team-meeting/`, or under your custom domain if one is set for your account.
-
-Notes are never sent to GitHub. A public repository shows the agenda and recommendations to anyone with the link, but not what anyone types.
+1. Upload the contents of this folder to the root of the `dce-team-meeting` repository, replacing the old files. Delete the old `js/items.js`, `js/config.js` and `apps-script` folder if they are still there; the page no longer uses them.
+2. Settings > Pages: deploy from the `main` branch, `/ (root)`.
+3. The page is at `https://mesfingenie.com/dce-team-meeting/`.
 
 ## Repository details
 
-- **Name:** `dce-team-meeting`
-- **Description:** Agenda, evidence and shared notes for the study team meeting of the ECHO or In-Person? discrete choice experiment on health professionals' training preferences in Ethiopia and Somaliland.
+- **Description:** Meeting paper and comment form for the ECHO or In-Person? study team meeting on health professionals' training preferences in Ethiopia and Somaliland.
 - **Topics:** `discrete-choice-experiment`, `health-workforce`, `continuing-professional-development`, `project-echo`, `ethiopia`, `somaliland`, `meeting-notes`, `github-pages`
-
-## Before a later meeting
-
-Change `storageKey` in `js/config.js` (for example to `dce-team-meeting-2027-01-15`) so the new meeting starts with empty notes, and edit the date in `js/items.js`.
