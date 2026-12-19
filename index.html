@@ -43,19 +43,19 @@
     </section>
 
     <section class="stages" aria-labelledby="stg">
-      <h2 id="stg" class="small-h">Where this meeting sits in the study</h2>
+      <h2 id="stg" class="small-h">Study stages</h2>
       <ol id="stages"></ol>
     </section>
 
     <section class="who" aria-labelledby="whoh">
       <h2 id="whoh" class="small-h">Your name</h2>
-      <p class="muted">So I know whose comments are whose.</p>
+      
       <div class="pick" id="whopick"></div>
       <input type="text" id="whoother" placeholder="Your name" hidden>
     </section>
 
     <section aria-labelledby="agh">
-      <h2 id="agh" class="small-h">Agenda at a glance</h2>
+      <h2 id="agh" class="small-h">Agenda</h2>
       <table class="agenda">
         <thead><tr><th>No.</th><th>Item</th><th class="r" id="tzhead">Addis Ababa</th></tr></thead>
         <tbody id="agenda"></tbody>
@@ -66,7 +66,7 @@
 
     <section class="send" id="send" aria-labelledby="sendh">
       <h2 id="sendh">Send your comments</h2>
-      <p>Pressing the button opens your email app with everything you wrote, addressed to <a id="mailto-plain"></a>. Check it, then press send in your email app. If no email app opens, copy your comments or download them and email them to me.</p>
+      <p>The button below opens your email app with everything you wrote, addressed to <a id="mailto-plain"></a>. Check it and press send. If no email app opens, copy or download your comments and email them to me.</p>
       <div class="field">
         <label for="general">Anything else for me (optional)</label>
         <textarea id="general" rows="3"></textarea>
@@ -80,7 +80,7 @@
       </div>
       <p class="note" id="msg" role="status"></p>
       <pre class="preview" id="preview" hidden></pre>
-      <p class="fine">Your comments are kept in this browser as you type, so you can close the page and come back. They are not sent anywhere until you send the email. <button type="button" class="linkish" id="b-clear">Clear my comments</button></p>
+      <p class="fine">What you type is kept in this browser, so you can close the page and come back to it. It is not sent anywhere until you send the email. <button type="button" class="linkish" id="b-clear">Clear my comments</button></p>
     </section>
 
     <section class="sources">

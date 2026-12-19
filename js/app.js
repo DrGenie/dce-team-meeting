@@ -100,7 +100,7 @@
       out.push("<div class=\"ihead\"><span class=\"inum\">" + (i + 1) + "</span><h2>" + esc(it.title) + "</h2><p class=\"imeta\">" + from + " Addis Ababa, " + it.mins + " min" + (it.decision ? "<span class=\"dec\">decision needed</span>" : "") + "</p></div>");
       out.push("<div class=\"body\">" + it.background + "</div>");
       if (it.suggest) out.push("<div class=\"mine\"><h3>What I suggest</h3>" + it.suggest + "</div>");
-      if (it.ask) out.push("<p class=\"ask\"><b>To agree on the day:</b> " + esc(it.ask) + "</p>");
+      if (it.ask) out.push("<p class=\"ask\"><b>To decide:</b> " + esc(it.ask) + "</p>");
       if (!it.noView) {
         out.push("<div class=\"view\"><h3>Your view</h3>");
         if (!it.noChoice && it.suggest) {
@@ -168,7 +168,7 @@
     } else {
       copy(body, function () {
         location.href = url + encodeURIComponent("My comments are pasted below.\n\n");
-        flash("Your comments are long, so I copied them. Paste them into the email that just opened, then press send.");
+        flash("Your comments are too long for the email link, so they have been copied. Paste them into the email that just opened, then press send.");
       }, function () {
         flash("Your comments are too long to put in the email directly. Use Download, then attach the file to an email to " + M.email + ".");
       });
