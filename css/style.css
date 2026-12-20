@@ -32,19 +32,6 @@ a { color: var(--blue); }
 .times div + div { padding-left: 14px; border-left: 1px solid var(--rule); }
 .times b { display: block; font: 500 26px/1.1 var(--sans); font-variant-numeric: tabular-nums; }
 .times span { font-size: 13px; color: var(--muted); }
-.times div:nth-child(2) b { color: var(--blue); }
-
-/* time-zone chart */
-.zones { margin-top: 18px; font-family: var(--sans); font-size: 12px; color: var(--muted); }
-.zrow { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 10px; margin: 6px 0; }
-.zname { color: var(--ink); }
-.ztrack { position: relative; height: 20px; background: var(--wash); }
-.zday { position: absolute; top: 0; bottom: 0; background: light-dark(#d9d6ce, #3a3f46); }
-.ztick { position: absolute; top: 0; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
-.zline { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--ink); }
-.zlocal { position: absolute; top: 2px; font: 600 12px var(--sans); color: var(--ink); white-space: nowrap; transform: translateX(7px); }
-.zkey { margin: 6px 0 0 102px; }
-.zkey i { display: inline-block; width: 18px; height: 9px; background: light-dark(#d9d6ce, #3a3f46); margin-right: 6px; vertical-align: middle; }
 
 /* page grid */
 .page { max-width: 1120px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; }
@@ -65,7 +52,7 @@ main { padding: 34px 0 40px; max-width: 700px; }
 .small-h { font: 600 15px/1.3 var(--sans); margin: 0 0 10px; }
 
 /* study stages strip */
-.stages { margin: 30px 0; padding: 18px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.stages { margin: 0 0 30px; padding: 18px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
 .stages ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); font-family: var(--sans); }
 .stages li { position: relative; padding-top: 18px; padding-right: 6px; font-size: 13px; line-height: 1.3; }
 .stages li::before { content: ""; position: absolute; top: 5px; left: 0; right: 0; height: 2px; background: var(--rule); }
@@ -84,15 +71,18 @@ main { padding: 34px 0 40px; max-width: 700px; }
 .pick input { accent-color: var(--blue); width: 17px; height: 17px; margin: 0; }
 #whoother { margin-top: 10px; max-width: 320px; }
 
-/* agenda table */
-table.agenda { width: 100%; border-collapse: collapse; font: 15px/1.4 var(--sans); margin-bottom: 10px; }
-.agenda th { text-align: left; font-weight: 600; font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--ink); padding: 6px 8px 6px 0; }
-.agenda td { border-bottom: 1px solid var(--rule); padding: 8px 8px 8px 0; vertical-align: top; }
-.agenda .r { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; padding-right: 0; }
-.agenda td:first-child { width: 2.4em; color: var(--muted); }
-.agenda a { color: var(--ink); text-decoration: none; }
-.agenda a:hover { text-decoration: underline; }
-.dec { font: 600 12px var(--sans); color: var(--mark); margin-left: 6px; white-space: nowrap; }
+/* agenda list */
+ol.agenda { list-style: none; margin: 0 0 10px; padding: 0; border-top: 1px solid var(--ink); font-family: var(--sans); }
+ol.agenda li { border-bottom: 1px solid var(--rule); }
+ol.agenda a { display: grid; grid-template-columns: 2.2em minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 11px 0; color: var(--ink); text-decoration: none; }
+ol.agenda a:hover .at { text-decoration: underline; }
+.an { font: 500 20px/1 var(--serif); color: var(--blue); }
+.at { font-size: 16px; line-height: 1.35; }
+.dec { font: 600 12px var(--sans); color: var(--mark); white-space: nowrap; }
+@media (max-width: 640px) {
+  ol.agenda a { grid-template-columns: 2em minmax(0, 1fr); }
+  ol.agenda .dec { grid-column: 2; }
+}
 
 /* items */
 .item { padding: 34px 0 10px; border-top: 2px solid var(--ink); margin-top: 34px; }
@@ -152,9 +142,6 @@ input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visib
   .times { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .times div:nth-child(3) { padding-left: 0; border-left: 0; }
   .times div:nth-child(n+3) { border-top: 1px solid var(--rule); }
-  .zrow { grid-template-columns: 70px 1fr; }
-  .zkey { margin-left: 80px; }
-  .ztick.minor { display: none; }
   .stages ol { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .stages li { padding: 0 0 12px 24px; }
   .stages li::before { top: 0; bottom: 0; left: 5px; right: auto; width: 2px; height: auto; }
@@ -166,7 +153,9 @@ input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visib
   .imeta .dec { display: inline; margin-left: 8px; }
 }
 @media print {
-  .ghost, .zones, .side, .send .btns, .fine, .who, #b-clear { display: none !important; }
+  .ghost, .side, .send .btns, .fine, .who, #b-clear { display: none !important; }
   .item { break-inside: auto; }
   .view { background: none; border: 1px solid #bbb; }
 }
+
+.small { font-size: 14px; }

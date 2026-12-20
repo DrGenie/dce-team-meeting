@@ -31,29 +31,10 @@
       return "<div><b>" + hm(startMin + z.offset * 60) + "</b><span>" + esc(z.city) + " (" + z.abbr + ")</span></div>";
     }).join("") + "<div><b>" + M.length + " min</b><span>on " + esc(M.where) + "</span></div>";
 
-    // 24-hour chart, aligned on London time. Shaded: 08:00 to 18:00 local.
-    var pct = function (h) { return (h / 24 * 100).toFixed(3) + "%"; };
-    var line = startMin / 60;
-    var html = M.zones.map(function (z) {
-      var a = 8 - z.offset, b = 18 - z.offset, seg = [];
-      a = ((a % 24) + 24) % 24; b = ((b % 24) + 24) % 24;
-      if (a < b) seg.push([a, b]); else { seg.push([a, 24]); seg.push([0, b]); }
-      var local = hm(startMin + z.offset * 60);
-      return "<div class=\"zrow\"><span class=\"zname\">" + esc(z.city) + "</span><div class=\"ztrack\">" +
-        seg.map(function (s) { return "<span class=\"zday\" style=\"left:" + pct(s[0]) + ";width:" + pct(s[1] - s[0]) + "\"></span>"; }).join("") +
-        "<span class=\"zline\" style=\"left:" + pct(line) + "\"></span>" +
-        "<span class=\"zlocal\" style=\"left:" + pct(line) + "\">" + local + "</span></div></div>";
-    }).join("");
-    html += "<div class=\"zrow\"><span class=\"zname\"></span><div style=\"position:relative;height:16px\">" +
-      [3, 6, 9, 12, 15, 18, 21].map(function (h) { return "<span class=\"ztick" + (h % 6 ? " minor" : "") + "\" style=\"top:0;left:" + pct(h) + "\">" + pad(h % 24) + ":00</span>"; }).join("") +
-      "</div></div><p class=\"zkey\"><i></i>08:00 to 18:00 local time. Hours along the bottom are London time.</p>";
-    $("#zones").innerHTML = html;
   }
 
   /* ---------- intro, stages, name ---------- */
   function intro() {
-    $("#intro").innerHTML = M.intro.map(function (p) { return "<p>" + p + "</p>"; }).join("");
-    $("#links").innerHTML = M.links.map(function (l) { return "<a href=\"" + l.url + "\" target=\"_blank\" rel=\"noopener\">" + esc(l.label) + "</a>"; }).join("");
     $("#stages").innerHTML = window.STAGES.map(function (s) {
       return "<li class=\"" + (s.done ? "done" : s.now ? "now" : "") + "\"><b>" + esc(s.label) + "</b><span>" + esc(s.note) + "</span></li>";
     }).join("");
@@ -69,15 +50,12 @@
 
   /* ---------- agenda table and side nav ---------- */
   function agenda() {
-    var t = startMin + 3 * 60, rows = [], nav = [];
-    ITEMS.forEach(function (it, i) {
-      var from = hm(t), to = hm(t + it.mins); t += it.mins;
-      rows.push("<tr><td>" + (i + 1) + "</td><td><a href=\"#" + it.id + "\">" + esc(it.title) + "</a>" + (it.decision ? "<span class=\"dec\">decision needed</span>" : "") + "</td><td class=\"r\">" + from + " to " + to + "</td></tr>");
-      nav.push("<li><a href=\"#" + it.id + "\" data-nav=\"" + it.id + "\"><span>" + (i + 1) + "</span><span>" + esc(it.title) + " <span class=\"dot\" data-dot=\"" + it.id + "\"></span></span></a></li>");
-    });
-    $("#agenda").innerHTML = rows.join("");
-    $("#sidenav").innerHTML = nav.join("");
-    $("#tzhead").textContent = "Addis Ababa time";
+    $("#agenda").innerHTML = ITEMS.map(function (it, i) {
+      return "<li><a href=\"#" + it.id + "\"><span class=\"an\">" + (i + 1) + "</span><span class=\"at\">" + esc(it.title) + "</span>" + (it.decision ? "<span class=\"dec\">decision needed</span>" : "") + "</a></li>";
+    }).join("");
+    $("#sidenav").innerHTML = ITEMS.map(function (it, i) {
+      return "<li><a href=\"#" + it.id + "\" data-nav=\"" + it.id + "\"><span>" + (i + 1) + "</span><span>" + esc(it.title) + " <span class=\"dot\" data-dot=\"" + it.id + "\"></span></span></a></li>";
+    }).join("");
   }
 
   /* ---------- items ---------- */
@@ -92,12 +70,10 @@
   }
 
   function items() {
-    var t = startMin + 3 * 60;
     $("#items").innerHTML = ITEMS.map(function (it, i) {
-      var from = hm(t); t += it.mins;
       var v = rec(it.id), out = [];
       out.push("<section class=\"item\" id=\"" + it.id + "\" data-id=\"" + it.id + "\">");
-      out.push("<div class=\"ihead\"><span class=\"inum\">" + (i + 1) + "</span><h2>" + esc(it.title) + "</h2><p class=\"imeta\">" + from + " Addis Ababa, " + it.mins + " min" + (it.decision ? "<span class=\"dec\">decision needed</span>" : "") + "</p></div>");
+      out.push("<div class=\"ihead\"><span class=\"inum\">" + (i + 1) + "</span><h2>" + esc(it.title) + "</h2><p class=\"imeta\">" + (it.decision ? "<span class=\"dec\">decision needed</span>" : "") + "</p></div>");
       out.push("<div class=\"body\">" + it.background + "</div>");
       if (it.suggest) out.push("<div class=\"mine\"><h3>What I suggest</h3>" + it.suggest + "</div>");
       if (it.ask) out.push("<p class=\"ask\"><b>To decide:</b> " + esc(it.ask) + "</p>");

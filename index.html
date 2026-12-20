@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Study team meeting, 21 December 2026</title>
-<meta name="claude:search" content="Meeting paper for a research team call about a discrete choice experiment on health workers' training preferences. Each agenda item has background, the author's proposal and boxes for each reader's view, which can be emailed to the author at the end. Includes a time-zone chart and a study-stage strip. Plain white document layout with thin rules.">
+<meta name="claude:search" content="Meeting paper for a research team call about a discrete choice experiment on health workers' training preferences. Each agenda item has background, the author's proposal and boxes for each reader's view, which can be emailed to the author at the end. Includes a study-stage strip. Plain white document layout with thin rules.">
 <meta name="description" content="Agenda and comment form for the ECHO or In-Person? study team meeting on Monday 21 December 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,6 @@
     </div>
     <h1><span id="mtitle"></span><span class="date" id="mdate"></span></h1>
     <div class="times" id="times"></div>
-    <div class="zones" id="zones" aria-label="Meeting time across the three cities"></div>
   </div>
 </header>
 
@@ -36,12 +35,6 @@
   </nav>
 
   <main id="main">
-    <section class="intro">
-      <div id="intro"></div>
-      <p class="byline">Mesfin</p>
-      <p class="links" id="links"></p>
-    </section>
-
     <section class="stages" aria-labelledby="stg">
       <h2 id="stg" class="small-h">Study stages</h2>
       <ol id="stages"></ol>
@@ -49,6 +42,7 @@
 
     <section class="who" aria-labelledby="whoh">
       <h2 id="whoh" class="small-h">Your name</h2>
+      <p class="muted small">Add your view under each item, then send it to me from the end of the page. What you type stays in this browser until you send it.</p>
       
       <div class="pick" id="whopick"></div>
       <input type="text" id="whoother" placeholder="Your name" hidden>
@@ -56,10 +50,7 @@
 
     <section aria-labelledby="agh">
       <h2 id="agh" class="small-h">Agenda</h2>
-      <table class="agenda">
-        <thead><tr><th>No.</th><th>Item</th><th class="r" id="tzhead">Addis Ababa</th></tr></thead>
-        <tbody id="agenda"></tbody>
-      </table>
+      <ol class="agenda" id="agenda"></ol>
     </section>
 
     <div id="items"></div>
