@@ -56,18 +56,16 @@ window.ITEMS = [
     ]
   },
 
-  { id: "features", title: "Six or seven features, and how to show ECHO", decision: true,
-    background: "<p>Each choice question shows two training programmes side by side. With more features, people tend to read only some of them, especially on a phone (Mangham et al., 2009; Johnson et al., 2013). Six features is comfortable; seven works if the wording is short. The number depends on how ECHO appears in the survey.</p>",
-    suggest: "<p>Show ECHO through its main parts, not by name. Each part becomes a feature with its own options:</p>" +
-      "<ul><li><b>Case discussion:</b> lecture only, or a short lecture followed by discussion of participants\u2019 own cases</li>" +
-      "<li><b>Specialist support between sessions:</b> none, or a specialist answers questions by message</li>" +
-      "<li><b>Peer group:</b> none, or a moderated WhatsApp group with colleagues</li></ul>" +
-      "<p>Many clinicians have not heard of ECHO, but they can give a view on each of these parts. The analysis then shows which part they value most. Putting the parts together gives an ECHO-style programme, so we can also estimate how many would choose it over a standard workshop.</p>" +
-      "<p>The alternative is to show \u201cECHO\u201d as one option under delivery mode, next to in-person and blended. This is simpler for respondents, but it only tells us whether ECHO as a whole is preferred, not which part of it matters.</p>" +
-      "<p>Showing the parts takes more places, so I suggest seven features. If the think-aloud interviews show people skipping features, we go down to six.</p>",
-    ask: "How ECHO appears in the survey, and six or seven features.",
+  { id: "features", title: "How to show ECHO, and how many features", decision: true,
+    background: "<p>Project ECHO is a model of training in which a team of specialists (the hub) meets frontline health workers (the spokes) regularly by video. Each session has a short teaching talk followed by discussion of real patient cases that participants bring, and specialists stay available between sessions. SPACES-ECHO in Somaliland follows this model.</p>" +
+      "<p>Each choice question shows two training programmes side by side. With more features, people tend to read only some of them, especially on a phone (Mangham et al., 2009; Johnson et al., 2013). Six features is comfortable; seven works if the wording is short.</p>",
+    suggest: "<p>Add ECHO as a fourth option under delivery mode, with a one-line definition shown next to it:</p>" +
+      "<ul><li>In-person workshop</li><li>Blended: starts in person, then continues online</li><li>Fully online, live video sessions</li><li><b>ECHO tele-mentoring:</b> regular video sessions with a specialist team, built around discussion of real patient cases</li></ul>" +
+      "<p>This answers the study\u2019s main question directly: how ECHO compares with in-person, blended and online training, and how many clinicians would choose it. It is also the version that respondents and ministries will recognise.</p>" +
+      "<p>One thing to watch: ECHO already includes case discussion and specialist support, which are also separate features. The design must not show ECHO with \u201clecture only\u201d sessions, and we may decide to drop one of those two features after the scorecard. That would also bring us to six features.</p>",
+    ask: "ECHO as a delivery mode option, and six or seven features.",
     inputs: [
-      { id: "echo", type: "choice", label: "How to show ECHO", options: ["Through its parts", "As one delivery option"] },
+      { id: "echo", type: "choice", label: "ECHO as a fourth delivery mode option", options: ["Agree", "Prefer another approach"] },
       { id: "n", type: "choice", label: "Number of features", options: ["Six", "Seven", "Decide after the scorecard"] }
     ]
   },
