@@ -62,7 +62,7 @@ window.ITEMS = [
     suggest: "<p>Add ECHO as a fourth option under delivery mode, with a one-line definition shown next to it:</p>" +
       "<ul><li>In-person workshop</li><li>Blended: starts in person, then continues online</li><li>Fully online, live video sessions</li><li><b>ECHO tele-mentoring:</b> regular video sessions with a specialist team, built around discussion of real patient cases</li></ul>" +
       "<p>This answers the study\u2019s main question directly: how ECHO compares with in-person, blended and online training, and how many clinicians would choose it. It is also the version that respondents and ministries will recognise.</p>" +
-      "<p>One thing to watch: ECHO already includes case discussion and specialist support, which are also separate features. The design must not show ECHO with \u201clecture only\u201d sessions, and we may decide to drop one of those two features after the scorecard. That would also bring us to six features.</p>",
+      "<p>One thing to keep in mind: ECHO already includes case discussion and specialist support, which are also separate features. The design must not show ECHO with \u201clecture only\u201d sessions, and we may decide to drop one of those two features after the scorecard. That would also bring us to six features.</p>",
     ask: "ECHO as a delivery mode option, and six or seven features.",
     inputs: [
       { id: "echo", type: "choice", label: "ECHO as a fourth delivery mode option", options: ["Agree", "Prefer another approach"] },
