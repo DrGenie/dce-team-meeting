@@ -57,16 +57,17 @@ window.ITEMS = [
   },
 
   { id: "features", title: "Six or seven features, and how to show ECHO", decision: true,
-    background: "<p>Each choice question shows two training programmes side by side. The more features each one has, the more likely people are to stop reading some of them and decide on one or two, especially on a phone (Mangham et al., 2009; Johnson et al., 2013). Six is comfortable; seven works if the wording is short.</p>" +
-      "<p>The number depends partly on how ECHO is shown, which we have not yet discussed as a team.</p>",
-    suggest: "<p>Describe ECHO through its parts rather than by name. In the survey, a programme would read, for example:</p>" +
-      "<ul><li>Fully online, live sessions</li><li>Discussion of participants\u2019 own patient cases</li><li>A specialist answers questions between sessions</li><li>A moderated WhatsApp group with colleagues</li></ul>" +
-      "<p>Each part is one feature with its own options (for example, \u201clecture only\u201d against \u201cshort lecture, then case discussion\u201d). People who have never heard of ECHO can still judge each part, and the analysis tells us which part matters most. We can then put the parts together as an ECHO-style programme and compare its predicted uptake with a standard workshop. A result might read (the figures are made up): \u201can ECHO-style programme with data support would be chosen by six in ten nurses, against four in ten for a three-day workshop with per diem\u201d, along with which part makes the difference.</p>" +
-      "<p>Two other ways are possible. We could show \u201cECHO tele-mentoring\u201d as one option under delivery mode, next to in-person and blended. That is simpler for respondents, but only tells us whether ECHO as a whole is preferred, and case discussion and specialist support would have to come out as separate features, because they would overlap. Or we could use three named programmes in every question (workshop, blended, ECHO), each with its own features. That is closer to a real choice, but needs a larger sample and a more complex design.</p>" +
-      "<p>Showing ECHO through its parts uses one or two extra places, which is why I think we may need seven features. If the think-aloud interviews show people skipping features, we go down to six.</p>",
-    ask: "How ECHO is shown, and six or seven features.",
+    background: "<p>Each choice question shows two training programmes side by side. With more features, people tend to read only some of them, especially on a phone (Mangham et al., 2009; Johnson et al., 2013). Six features is comfortable; seven works if the wording is short. The number depends on how ECHO appears in the survey.</p>",
+    suggest: "<p>Show ECHO through its main parts, not by name. Each part becomes a feature with its own options:</p>" +
+      "<ul><li><b>Case discussion:</b> lecture only, or a short lecture followed by discussion of participants\u2019 own cases</li>" +
+      "<li><b>Specialist support between sessions:</b> none, or a specialist answers questions by message</li>" +
+      "<li><b>Peer group:</b> none, or a moderated WhatsApp group with colleagues</li></ul>" +
+      "<p>Many clinicians have not heard of ECHO, but they can give a view on each of these parts. The analysis then shows which part they value most. Putting the parts together gives an ECHO-style programme, so we can also estimate how many would choose it over a standard workshop.</p>" +
+      "<p>The alternative is to show \u201cECHO\u201d as one option under delivery mode, next to in-person and blended. This is simpler for respondents, but it only tells us whether ECHO as a whole is preferred, not which part of it matters.</p>" +
+      "<p>Showing the parts takes more places, so I suggest seven features. If the think-aloud interviews show people skipping features, we go down to six.</p>",
+    ask: "How ECHO appears in the survey, and six or seven features.",
     inputs: [
-      { id: "echo", type: "choice", label: "How to show ECHO", options: ["Through its parts", "As one delivery option", "Three named programmes"] },
+      { id: "echo", type: "choice", label: "How to show ECHO", options: ["Through its parts", "As one delivery option"] },
       { id: "n", type: "choice", label: "Number of features", options: ["Six", "Seven", "Decide after the scorecard"] }
     ]
   },
@@ -75,7 +76,7 @@ window.ITEMS = [
     background: "<p>Per diems strongly shape who attends in-person training in the region (Vian et al., 2013). Moving training online takes them away, so how much clinicians value the allowance they would give up is a policy question in its own right.</p>" +
       "<p>Ethiopia replaced its per diem rates in October 2025 (Directive No. 1111), but I have not been able to read the new rates. I found no published rate for Somaliland, where most training is paid for by partners. Fees for in-service training are rare in both countries.</p>",
     suggest: "<p>One money feature that runs from paying a fee, through free, to receiving an allowance. In Ethiopia its options might read: \u201cyou pay 500 birr\u201d, \u201cfree\u201d, \u201cyou receive 500 birr a day\u201d and \u201cyou receive 1,000 birr a day\u201d. These amounts only show the format; the real ones come from the rates below.</p>" +
-      "<p>This lets the analysis put a money value on every other feature. A result might read (again, made-up figures): \u201cnurses would give up about 300 birr a day of allowance to have specialist advice between sessions\u201d, or \u201cfor doctors, evening sessions are worth as much as a 200 birr allowance\u201d. A ministry can set figures like these against what each feature costs to provide. It also lets us test whether losing an allowance weighs more than paying the same amount as a fee.</p>" +
+      "<p>This allows us to put a money value on every other feature. A result might read (the figures are made up): \u201cnurses would give up about 300 birr a day of allowance to have specialist advice between sessions\u201d, or \u201cfor doctors, evening sessions are worth as much as a 200 birr allowance\u201d. A ministry can set figures like these against what each feature costs to provide. It also allows us to test whether losing an allowance weighs more than paying the same amount as a fee.</p>" +
       "<p>For the amounts, I suggest the government daily rate as the higher allowance and half of it as the lower one, using the usual partner rate in US dollars for Somaliland. A fee stays in only if you both think clinicians would find it believable; otherwise the options run from free to the two allowance levels.</p>" +
       "<p>Meskerem, could you find the current Ethiopian rate, and could we ask one or two Somaliland partners what they last paid?</p>",
     ask: "Allowance amounts in each country, and whether a fee stays in.",
@@ -99,7 +100,7 @@ window.ITEMS = [
     background: "<p>The survey is for doctors, nurses and midwives. In Ethiopia, health officers do a large share of the clinical work in health centres, and an earlier Ethiopian DCE treated them as a separate group (Lamba et al., 2021).</p>" +
       "<p>We planned English and Amharic in Ethiopia and Somali in Somaliland.</p>",
     suggest: "<p>Include Ethiopian health officers as their own group, and add them to the amendment if our current wording does not cover them.</p>" +
-      "<p>Offer English and Amharic in Ethiopia and English and Somali in Somaliland, chosen on the first page. Translate only once the think-aloud has settled the English, with one person translating and a second person, who has not seen the English, translating back (Wild et al., 2005).</p>",
+      "<p>Offer English and Amharic in Ethiopia and English and Somali in Somaliland, chosen on the first page. Translate only once the think-aloud interviews have finalised the English, with one person translating and a second person, who has not seen the English, translating back (Wild et al., 2005).</p>",
     ask: "Health officers in or out, and the language versions.",
     inputs: [
       { id: "ho", type: "choice", label: "Ethiopian health officers", options: ["Include", "Leave out", "Not sure"] }
@@ -130,7 +131,7 @@ window.ITEMS = [
   { id: "next", title: "Sending the survey, and what comes next",
     background: "<p>The link will go out through partners, professional associations and WhatsApp groups. Without a mailing list we cannot calculate a response rate, but we can see where answers come from and who is answering. Almost everything else waits on the scorecard: the design, the last round of interviews and the translation all follow from it.</p>",
     suggest: "<p>One partner sends the link in each country, with a separate link code for each channel and two reminders a week apart. Each week we check that doctors, nurses and midwives are all coming through.</p>" +
-      "<p>My rough plan: scorecard out before Christmas and back by mid-January; NGENE design at the end of January; think-aloud interviews in February; translation and the pilot in March; main survey from April. After the meeting I will send one amendment to LSE covering what we agree, copy the Ethiopian and Somaliland committees where needed, and circulate the dates and actions.</p>",
+      "<p>My rough plan: scorecard out before Christmas and back by mid-January; NGENE design at the end of January; think-aloud interviews in February; translation and the pilot in March; main survey from April.</p>",
     ask: "Which partner sends the link in each country, and the rough dates.",
     inputs: [
       { id: "eth", type: "text", label: "Partner sending in Ethiopia" },

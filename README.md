@@ -6,7 +6,7 @@ Meeting time: 09:00 London (GMT), 12:00 Addis Ababa (EAT), 20:00 Sydney (AEDT), 
 
 ## What the page does
 
-- Sets out ten agenda items, each with a short background, what I suggest, and what needs deciding. There are no time slots per item. Items that hold up the scorecard, think-aloud interviews or translation are marked "decision needed".
+- Sets out ten agenda items, each with a short background, what Mesfin suggests, and what needs deciding. There are no time slots per item. Items that hold up the scorecard, think-aloud interviews or translation are marked "decision needed".
 - Shows the meeting time in London, Addis Ababa and Sydney, and where the meeting sits in the study.
 - Gives each reader a "Your view" box under each item: agree, agree with changes or see it differently, a few short fields where a number or name is needed, and a comment box.
 - At the end, "Email my comments to Mesfin" opens the reader's email app with everything they wrote, addressed to mesfin.genie@newcastle.edu.au. Long comments are copied to the clipboard to paste in. Copy and Download (text file) are there as fallbacks.
